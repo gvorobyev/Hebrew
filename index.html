@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇮🇱 Иврит — Про-курс</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1220;--surface:#131d2e;--card:#192438;--card2:#1f2d42;
+  --accent:#e8b84b;--accent2:#3db8a0;--accent3:#e05c6b;--accent4:#7c9ef5;
+  --text:#e8edf4;--text2:#96aabf;--text3:#64788e;--border:rgba(255,255,255,0.08);
+  --hfont:'Times New Roman','Arial Hebrew','David',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;
+  min-height:100vh;padding:14px;
+  background-image:radial-gradient(ellipse 60% 40% at 8% 12%,rgba(61,184,160,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 92% 80%,rgba(232,184,75,.06) 0%,transparent 60%);
+}
+.app{max-width:780px;margin:0 auto;}
+.header{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;
+  background:var(--surface);border-radius:22px 22px 0 0;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap;}
+.header-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;letter-spacing:-.5px;}
+.header-title span{color:var(--accent);}
+.header-sub{font-size:.76rem;color:var(--text3);margin-top:2px;}
+.badges{display:flex;gap:7px;flex-wrap:wrap;}
+.badge{font-size:.75rem;font-weight:600;padding:4px 11px;border-radius:40px;}
+.badge-week{background:rgba(61,184,160,.15);color:var(--accent2);border:1px solid rgba(61,184,160,.25);}
+.badge-day{background:rgba(232,184,75,.15);color:var(--accent);border:1px solid rgba(232,184,75,.25);}
+.badge-days{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border);}
+.tab-nav{background:var(--surface);display:flex;border-bottom:1px solid var(--border);
+  padding:0 10px;gap:2px;overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{background:none;border:none;color:var(--text3);font-family:'IBM Plex Sans',sans-serif;
+  font-size:.8rem;font-weight:500;padding:11px 13px;cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;flex-shrink:0;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+.main{background:var(--surface);border-radius:0 0 22px 22px;padding:22px;min-height:420px;}
+.progress-row{display:flex;align-items:center;gap:11px;margin-bottom:18px;}
+.progress-track{flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:10px;transition:width .5s;}
+.progress-label{font-size:.75rem;color:var(--text3);white-space:nowrap;}
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:nowrap;}
+.btn-back{display:inline-flex;align-items:center;gap:6px;background:rgba(232,184,75,.1);
+  border:1px solid rgba(232,184,75,.3);color:var(--accent);font-family:'IBM Plex Sans',sans-serif;
+  font-size:.82rem;font-weight:700;padding:9px 18px;border-radius:40px;cursor:pointer;transition:all .18s;flex-shrink:0;}
+.btn-back:hover{background:rgba(232,184,75,.2);color:var(--text);}
+.btn-back:disabled{opacity:.25;cursor:not-allowed;pointer-events:none;}
+.lesson-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--text);}
+.lesson-meta{font-size:.75rem;color:var(--text3);margin-top:3px;margin-bottom:12px;}
+.combined-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(224,92,107,.12);
+  border:1px solid rgba(224,92,107,.25);color:var(--accent3);font-size:.72rem;font-weight:600;
+  padding:3px 9px;border-radius:40px;margin-bottom:8px;}
+.btn-listen-all{display:flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,rgba(232,184,75,.12),rgba(61,184,160,.12));
+  border:1px solid rgba(232,184,75,.28);color:var(--accent);font-family:'IBM Plex Sans',sans-serif;
+  font-weight:600;font-size:.79rem;padding:8px 15px;border-radius:40px;cursor:pointer;transition:all .2s;}
+.btn-listen-all:hover{background:linear-gradient(135deg,rgba(232,184,75,.22),rgba(61,184,160,.22));}
+.btn-listen-all.playing{border-color:var(--accent3);color:var(--accent3);}
+.playback-status{display:none;align-items:center;gap:8px;background:rgba(61,184,160,.08);
+  border:1px solid rgba(61,184,160,.2);border-radius:12px;padding:9px 13px;
+  font-size:.79rem;color:var(--accent2);margin-bottom:13px;}
+.playback-status.visible{display:flex;}
+.playback-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse .8s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+.tip-block{background:rgba(61,184,160,.06);border-left:3px solid var(--accent2);
+  border-radius:0 11px 11px 0;padding:10px 13px;font-size:.8rem;color:var(--text2);
+  margin-bottom:16px;line-height:1.6;}
+.phrase-list{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;}
+.phrase-item{background:var(--card);border-radius:14px;padding:12px 14px;
+  border:1px solid var(--border);display:flex;align-items:center;gap:11px;transition:all .18s;}
+.phrase-item:hover{border-color:rgba(61,184,160,.25);background:var(--card2);}
+.phrase-item.playing{border-color:var(--accent2);background:rgba(61,184,160,.07);}
+.phrase-texts{flex:1;min-width:0;}
+.he{font-family:var(--hfont);font-size:1.38rem;font-weight:700;color:var(--text);
+  direction:rtl;letter-spacing:.5px;line-height:1.2;}
+.translit{font-size:.78rem;color:var(--accent);margin:3px 0 2px;font-style:italic;}
+.meaning{font-size:.86rem;color:var(--text2);}
+.btn-speak{background:rgba(61,184,160,.1);border:1px solid rgba(61,184,160,.18);color:var(--accent2);
+  width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.9rem;flex-shrink:0;transition:all .18s;padding:0;}
+.btn-speak:hover{background:rgba(61,184,160,.22);transform:scale(1.1);}
+.btn-speak.speaking{background:rgba(61,184,160,.3);border-color:var(--accent2);animation:pulse .8s infinite;}
+.roleplay-block{background:rgba(232,184,75,.06);border:1px solid rgba(232,184,75,.17);
+  border-radius:14px;padding:14px;margin-bottom:16px;}
+.roleplay-title{font-weight:600;font-size:.84rem;color:var(--accent);margin-bottom:5px;}
+.roleplay-text{font-size:.82rem;color:var(--text2);line-height:1.6;}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;}
+.btn{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:.82rem;padding:10px 16px;
+  border-radius:40px;border:none;cursor:pointer;transition:all .18s;
+  flex:1;min-width:110px;display:flex;align-items:center;justify-content:center;gap:5px;}
+.btn:hover{transform:scale(.97);}
+.btn-primary{background:var(--accent2);color:#0c1220;}
+.btn-primary:hover{background:#4ecab2;}
+.btn-secondary{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border);}
+.btn-secondary:hover{background:rgba(255,255,255,.1);}
+.btn-danger{background:rgba(224,92,107,.13);color:var(--accent3);border:1px solid rgba(224,92,107,.22);}
+.btn-danger:hover{background:rgba(224,92,107,.22);}
+/* NEWS */
+.news-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+.news-heading{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+.news-heading span{color:var(--accent4);}
+.news-hint{font-size:.77rem;color:var(--text3);margin-bottom:12px;line-height:1.6;}
+.news-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.news-cat-btn{background:rgba(124,158,245,.1);border:1px solid rgba(124,158,245,.2);
+  color:var(--text3);font-size:.73rem;font-weight:600;padding:5px 11px;border-radius:40px;cursor:pointer;transition:all .18s;}
+.news-cat-btn:hover{color:var(--text2);background:rgba(124,158,245,.18);}
+.news-cat-btn.active{background:rgba(124,158,245,.25);color:var(--accent4);border-color:rgba(124,158,245,.4);}
+.news-card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:16px;margin-bottom:12px;transition:all .18s;}
+.news-card:hover{border-color:rgba(124,158,245,.25);background:var(--card2);}
+.news-card.playing{border-color:var(--accent4);background:rgba(124,158,245,.07);}
+.news-cat-label{font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:40px;display:inline-block;margin-bottom:8px;}
+.cat-weather{background:rgba(96,165,250,.15);color:#60a5fa;}
+.cat-sport{background:rgba(74,222,128,.15);color:#4ade80;}
+.cat-culture{background:rgba(251,146,60,.15);color:#fb923c;}
+.cat-science{background:rgba(167,139,250,.15);color:#a78bfa;}
+.cat-politics{background:rgba(248,113,113,.15);color:#f87171;}
+.news-he{font-family:var(--hfont);font-size:1.08rem;font-weight:700;direction:rtl;color:var(--text);line-height:1.55;margin-bottom:7px;}
+.news-translit{font-size:.74rem;color:var(--accent);font-style:italic;margin-bottom:7px;line-height:1.6;}
+.news-ru{font-size:.84rem;color:var(--text2);line-height:1.6;padding-top:8px;border-top:1px solid var(--border);}
+.news-ru-label{font-size:.67rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
+.news-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:8px;}
+.news-date{font-size:.7rem;color:var(--text3);}
+.btn-news-speak{display:flex;align-items:center;gap:6px;background:rgba(124,158,245,.1);
+  border:1px solid rgba(124,158,245,.2);color:var(--accent4);font-size:.75rem;font-weight:600;
+  padding:6px 12px;border-radius:40px;cursor:pointer;transition:all .18s;}
+.btn-news-speak:hover{background:rgba(124,158,245,.2);}
+.btn-news-speak.speaking{background:rgba(124,158,245,.25);animation:pulse .8s infinite;}
+.btn-news-all{display:flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,rgba(124,158,245,.12),rgba(61,184,160,.1));
+  border:1px solid rgba(124,158,245,.28);color:var(--accent4);font-family:'IBM Plex Sans',sans-serif;
+  font-weight:600;font-size:.78rem;padding:7px 14px;border-radius:40px;cursor:pointer;transition:all .2s;}
+.btn-news-all:hover{background:linear-gradient(135deg,rgba(124,158,245,.22),rgba(61,184,160,.18));}
+.btn-news-all.playing{border-color:var(--accent3);color:var(--accent3);}
+/* PHRASEBOOK */
+.sdiv{display:flex;align-items:center;gap:9px;margin:20px 0 12px;}
+.sdiv-line{flex:1;height:1px;background:var(--border);}
+.sdiv-label{font-size:.68rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.9px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;}
+.word-chip{background:var(--card);border:1px solid var(--border);border-radius:11px;
+  padding:7px 11px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:7px;}
+.word-chip:hover{border-color:rgba(61,184,160,.3);background:var(--card2);}
+.word-chip.speaking{border-color:var(--accent2);background:rgba(61,184,160,.1);}
+.whe{font-family:var(--hfont);font-size:1rem;direction:rtl;color:var(--text);}
+.wtr{font-size:.7rem;color:var(--text3);font-style:italic;}
+.wru{font-size:.72rem;color:var(--text2);}
+/* OVERVIEW */
+.week-row{margin-bottom:14px;}
+.week-row-title{font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:6px;}
+.day-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.day-pill{font-size:.73rem;font-weight:500;padding:5px 10px;border-radius:10px;cursor:pointer;
+  transition:all .18s;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text3);}
+.day-pill:hover{background:rgba(255,255,255,.09);color:var(--text2);}
+.day-pill.done{background:rgba(61,184,160,.15);color:var(--accent2);border-color:rgba(61,184,160,.3);}
+.day-pill.active{background:rgba(232,184,75,.13);color:var(--accent);border-color:rgba(232,184,75,.3);}
+.footer{text-align:center;font-size:.7rem;color:var(--text3);padding:14px;
+  border-top:1px solid var(--border);background:var(--surface);border-radius:0 0 22px 22px;}
+@media(max-width:520px){
+  .header{padding:13px 16px;}.main{padding:14px;}.he{font-size:1.15rem;}.news-he{font-size:.95rem;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="header-title">🇮🇱 <span>עִבְרִית</span> — Про-курс</div>
+      <div class="header-sub">8 недель · 40 уроков · Новости · TTS-озвучка</div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-week" id="badgeWeek">Нед. 1/8</span>
+      <span class="badge badge-day"  id="badgeDay">День 1</span>
+      <span class="badge badge-days">✈️ <span id="daysLeft">56</span> дн.</span>
+    </div>
+  </div>
+  <div class="tab-nav" id="tabNav"></div>
+  <div class="main" id="mainContent"></div>
+  <div class="footer">🧠 Произносите каждую фразу вслух 3 раза. Прогресс сохраняется автоматически.</div>
+</div>
+<script>
+// ─────────────────────────────────────────────────────────────────
+// ДАННЫЕ: все строки хранятся в массивах, onclick использует индексы
+// ─────────────────────────────────────────────────────────────────
+var WEEKS = [
+{week:1, title:"Аэропорт и первые шаги", days:[
+  {title:"✈️ Приветствия и вежливость",
+   tip:"Эти слова вы будете использовать каждые 5 минут в Израиле.",
+   phrases:[
+    {he:"שָׁלוֹם",tr:"sha-LOM",ru:"Здравствуйте / До свидания"},
+    {he:"תּוֹדָה",tr:"to-DA",ru:"Спасибо"},
+    {he:"תּוֹדָה רַבָּה",tr:"to-DA ra-BA",ru:"Большое спасибо"},
+    {he:"בְּבַקָּשָׁה",tr:"be-va-ka-SHA",ru:"Пожалуйста / Вот"},
+    {he:"סְלִיחָה",tr:"sli-CHA",ru:"Извините"},
+    {he:"כֵּן / לֹא",tr:"ken / lo",ru:"Да / Нет"},
+    {he:"בְּסֵדֶר",tr:"be-SE-der",ru:"Нормально, окей"},
+    {he:"לְהִתְרָאוֹת",tr:"le-hit-ra-OT",ru:"До свидания"},
+   ],
+   roleplay:"Войдите в магазин, поздоровайтесь, поблагодарите кассира и попрощайтесь."},
+  {title:"🛄 Аэропорт: выход и багаж",
+   tip:"Эти фразы нужны сразу после посадки самолёта.",
+   phrases:[
+    {he:"אֵיפֹה הַיְּצִיאָה?",tr:"EI-fo ha-ye-tsi-A?",ru:"Где выход?"},
+    {he:"אֵיפֹה מְסוֹף הַמִּזְוָדוֹת?",tr:"EI-fo me-SOF ha-miz-va-DOT?",ru:"Где выдача багажа?"},
+    {he:"אֲנִי צָרִיךְ עֶזְרָה",tr:"a-NI tsa-RICH ez-RA",ru:"Мне нужна помощь"},
+    {he:"אֵיפֹה מוֹנִית?",tr:"EI-fo mo-NIT?",ru:"Где такси?"},
+    {he:"אֵיפֹה הָאוֹטוֹבּוּס לָעִיר?",tr:"EI-fo ha-o-to-BUS la-IR?",ru:"Где автобус в город?"},
+    {he:"הַמִּזְוָדָה שֶׁלִּי אֲבוּדָה",tr:"ha-miz-va-DA she-LI a-vu-DA",ru:"Мой чемодан потерян"},
+   ],
+   roleplay:"Сцена: вышли из самолёта, потеряли чемодан, ищете стойку авиакомпании."},
+  {title:"🚌 Автобус и транспорт",
+   tip:"В Израиле автобусы — главный транспорт туриста.",
+   phrases:[
+    {he:"אֵיפֹה תַּחֲנַת הָאוֹטוֹבּוּס?",tr:"EI-fo ta-cha-NAT ha-o-to-BUS?",ru:"Где автобусная остановка?"},
+    {he:"כַּרְטִיס אֶחָד לְתֵל אָבִיב",tr:"kar-TIS e-CHAD le-tel a-VIV",ru:"Один билет до Тель-Авива"},
+    {he:"הָאוֹטוֹבּוּס הַזֶּה נוֹסֵעַ לְ...?",tr:"ha-o-to-BUS ha-ZE no-SE-a le...?",ru:"Этот автобус едет в...?"},
+    {he:"כַּמָּה עוֹלֶה?",tr:"KA-ma o-LE?",ru:"Сколько стоит?"},
+    {he:"אֲנִי יוֹרֵד פֹּה",tr:"a-NI yo-RED po",ru:"Я выхожу здесь"},
+    {he:"מָתַי הָאוֹטוֹבּוּס הַבָּא?",tr:"ma-TAI ha-o-to-BUS ha-BA?",ru:"Когда следующий автобус?"},
+   ],
+   roleplay:"Вы на остановке, спрашиваете про маршрут до Тель-Авива."},
+  {title:"🗺️ Навигация по городу",
+   tip:"Выучите стороны наизусть — они в каждом объяснении дороги.",
+   phrases:[
+    {he:"שְׂמֹאל / יָמִין",tr:"smo-AL / ya-MIN",ru:"Налево / Направо"},
+    {he:"יָשָׁר",tr:"ya-SHAR",ru:"Прямо"},
+    {he:"רַמְזוֹר",tr:"ram-ZOR",ru:"Светофор"},
+    {he:"אֵיפֹה הַשּׁוּק?",tr:"EI-fo ha-SHUK?",ru:"Где рынок?"},
+    {he:"כַּמָּה דַּקּוֹת לְלֶכֶת?",tr:"KA-ma da-KOT la-LE-chet?",ru:"Сколько минут идти?"},
+    {he:"תַּרְשֹׁם לִי בְּבַקָּשָׁה",tr:"tar-SHOM li be-va-ka-SHA",ru:"Запишите мне, пожалуйста"},
+   ],
+   roleplay:"Попросите прохожего объяснить дорогу до ближайшего рынка."},
+  {title:"🔁 Комбо-урок недели 1", combined:true,
+   tip:"Сводный урок — пройдите все темы недели за один раз.",
+   phrases:[
+    {he:"שָׁלוֹם! אֲנִי צָרִיךְ עֶזְרָה",tr:"sha-LOM! a-NI tsa-RICH ez-RA",ru:"Привет! Мне нужна помощь"},
+    {he:"אֵיפֹה הָאוֹטוֹבּוּס לָעִיר?",tr:"EI-fo ha-o-to-BUS la-IR?",ru:"Где автобус в город?"},
+    {he:"כַּרְטִיס אֶחָד, כַּמָּה עוֹלֶה?",tr:"kar-TIS e-CHAD, KA-ma o-LE?",ru:"Один билет, сколько стоит?"},
+    {he:"אֲנִי יוֹרֵד פֹּה, תּוֹדָה רַבָּה",tr:"a-NI yo-RED po, to-DA ra-BA",ru:"Выхожу здесь, большое спасибо"},
+    {he:"לְהִתְרָאוֹת!",tr:"le-hit-ra-OT!",ru:"До свидания!"},
+   ],
+   roleplay:"Прогоните всю сцену: прилёт — аэропорт — автобус — выход — прощание."},
+]},
+{week:2, title:"Жильё, кафе и такси", days:[
+  {title:"🏠 В квартире / отеле",
+   tip:"Самые частые проблемы с арендным жильём в Израиле.",
+   phrases:[
+    {he:"אֵין מַיִם חַמִּים",tr:"ein MA-yim cha-MIM",ru:"Нет горячей воды"},
+    {he:"הַמַּזְגָּן לֹא עוֹבֵד",tr:"ha-maz-GAN lo o-VED",ru:"Кондиционер не работает"},
+    {he:"אֶפְשָׁר מַגֶּבֶת נוֹסֶפֶת?",tr:"ef-SHAR ma-GE-vet no-SE-fet?",ru:"Можно ещё полотенце?"},
+    {he:"אֵיפֹה הַמַּפְתֵּחַ?",tr:"EI-fo ha-maf-TE-ach?",ru:"Где ключ?"},
+    {he:"מַה הַסִּיסְמָא לְוַוי-פַיי?",tr:"ma ha-sis-MA le-VAI-fai?",ru:"Какой пароль от Wi-Fi?"},
+    {he:"אֲנִי רוֹצֶה לְהַאֲרִיךְ יוֹם",tr:"a-NI ro-TSE le-ha-a-RICH yom",ru:"Хочу продлить на день"},
+   ],
+   roleplay:"Позвоните хозяину: кондиционер сломан, Wi-Fi не работает."},
+  {title:"☕ Кафе и ресторан",
+   tip:"В Израиле кофе — целая культура. Хумус на завтрак — норма.",
+   phrases:[
+    {he:"תַּפְרִיט בְּבַקָּשָׁה",tr:"taf-RIT be-va-ka-SHA",ru:"Меню, пожалуйста"},
+    {he:"אֲנִי רוֹצֶה קָפֶה",tr:"a-NI ro-TSE KA-fe",ru:"Я хочу кофе"},
+    {he:"בְּלִי סוּכָּר",tr:"be-LI su-KAR",ru:"Без сахара"},
+    {he:"הַחֶשְׁבּוֹן בְּבַקָּשָׁה",tr:"ha-chesh-BON be-va-ka-SHA",ru:"Счёт, пожалуйста"},
+    {he:"טָעִים מְאֹד!",tr:"ta-IM me-OD!",ru:"Очень вкусно!"},
+    {he:"יֵשׁ לָכֶם אֹכֶל צִמְחוֹנִי?",tr:"yesh LA-chem O-chel tsim-cho-NI?",ru:"Есть вегетарианская еда?"},
+    {he:"עִם קֶרַח",tr:"im KE-rach",ru:"Со льдом"},
+   ],
+   roleplay:"Закажите капучино без сахара, хумус и попросите счёт."},
+  {title:"🚕 Такси",
+   tip:"Get-такси — главное приложение в Израиле.",
+   phrases:[
+    {he:"קַח אוֹתִי לְ...",tr:"kach o-TI le...",ru:"Отвезите меня в..."},
+    {he:"כַּמָּה יַעֲלֶה?",tr:"KA-ma ya-a-LE?",ru:"Сколько будет стоить?"},
+    {he:"עֲצֹר פֹּה",tr:"a-TSUR po",ru:"Останови здесь"},
+    {he:"תַּשְׁאִיר אֶת הָעוֹדֵף",tr:"tash-IR et ha-o-DEF",ru:"Сдачу оставьте себе"},
+    {he:"אֲנִי בַּכְּנִיסָה",tr:"a-NI ba-kni-SA",ru:"Я у входа"},
+    {he:"מַהֵר בְּבַקָּשָׁה",tr:"ma-HER be-va-ka-SHA",ru:"Побыстрее, пожалуйста"},
+   ],
+   roleplay:"Вызовите такси и объясните водителю куда ехать."},
+  {title:"🛍️ Аптека и супермаркет",
+   tip:"Аптеки Super-Pharm и Care работают до позднего вечера.",
+   phrases:[
+    {he:"אֵיפֹה בֵּית הַמִּרְקָחַת?",tr:"EI-fo beit ha-mir-KA-chat?",ru:"Где аптека?"},
+    {he:"כּוֹאֵב לִי הָרֹאשׁ",tr:"ko-EV li ha-ROSH",ru:"У меня болит голова"},
+    {he:"יֵשׁ לָכֶם תְּרוּפָה לְכָאֵב?",tr:"yesh LA-chem tru-FA le-ka-EV?",ru:"Есть обезболивающее?"},
+    {he:"אֵיפֹה הַקֻּפָּה?",tr:"EI-fo ha-ku-PA?",ru:"Где касса?"},
+    {he:"שַׂקִּית בְּבַקָּשָׁה",tr:"sa-KIT be-va-ka-SHA",ru:"Пакет, пожалуйста"},
+   ],
+   roleplay:"Попросите в аптеке средство от боли в животе."},
+  {title:"🔁 Комбо-урок недели 2", combined:true,
+   tip:"Жильё + кафе + такси + аптека — неделя 2 целиком.",
+   phrases:[
+    {he:"הַמַּזְגָּן לֹא עוֹבֵד, מַה הַסִּיסְמָא?",tr:"ha-maz-GAN lo o-VED, ma ha-sis-MA?",ru:"Кондиционер сломан, какой пароль?"},
+    {he:"תַּפְרִיט בְּבַקָּשָׁה, קָפֶה בְּלִי סוּכָּר",tr:"taf-RIT be-va-ka-SHA, KA-fe be-LI su-KAR",ru:"Меню пожалуйста, кофе без сахара"},
+    {he:"קַח אוֹתִי לַשּׁוּק, עֲצֹר פֹּה",tr:"kach o-TI la-SHUK, a-TSUR po",ru:"На рынок, остановите здесь"},
+    {he:"כּוֹאֵב לִי הָרֹאשׁ, אֵיפֹה בֵּית הַמִּרְקָחַת?",tr:"ko-EV li ha-ROSH, EI-fo beit ha-mir-KA-chat?",ru:"Голова болит, где аптека?"},
+    {he:"תּוֹדָה רַבָּה, לְהִתְרָאוֹת!",tr:"to-DA ra-BA, le-hit-ra-OT!",ru:"Большое спасибо, до свидания!"},
+   ],
+   roleplay:"Прогоните день: квартира — кафе — такси — аптека."},
+]},
+{week:3, title:"Рынок, поезд и понимание", days:[
+  {title:"🍅 На рынке Кармель",
+   tip:"Рынок Кармель в Тель-Авиве — обязательная остановка туриста.",
+   phrases:[
+    {he:"כַּמָּה עוֹלֶה קִילוֹ עַגְבָנִיּוֹת?",tr:"KA-ma o-LE ki-LO ag-va-ni-YOT?",ru:"Сколько стоит кило помидоров?"},
+    {he:"זֶה יָקָר, אֶפְשָׁר הֲנָחָה?",tr:"ze ya-KAR, ef-SHAR ha-na-CHA?",ru:"Дорого, скидку можно?"},
+    {he:"שַׂקִּית אַחַת בְּבַקָּשָׁה",tr:"sa-KIT a-CHAT be-va-ka-SHA",ru:"Один пакет, пожалуйста"},
+    {he:"טָרִי?",tr:"ta-RI?",ru:"Свежее?"},
+    {he:"תְּנוּ לִי שְׁנֵי קִילוֹ",tr:"tnu LI shei ki-LO",ru:"Дайте мне два кило"},
+    {he:"תּוֹדָה, לְהִתְרָאוֹת",tr:"to-DA, le-hit-ra-OT",ru:"Спасибо, до свидания"},
+   ],
+   roleplay:"Торгуйтесь на рынке: купите помидоры, попросите скидку и пакет."},
+  {title:"🚆 Поезд",
+   tip:"Israel Railways — быстрый способ добраться из Тель-Авива в Хайфу.",
+   phrases:[
+    {he:"לוּחַ זְמַנִּים",tr:"LU-ach zma-NIM",ru:"Расписание"},
+    {he:"רַצִּיף מִסְפַּר שְׁתַּיִם",tr:"ra-TSIF mis-PAR shta-YIM",ru:"Платформа номер два"},
+    {he:"כַּרְטִיס הָלוֹךְ-חָזוֹר",tr:"kar-TIS ha-LOCH cha-ZOR",ru:"Билет туда-обратно"},
+    {he:"מָתַי הָרַכֶּבֶת הַבָּאָה?",tr:"ma-TAI ha-ra-KE-vet ha-BA-a?",ru:"Когда следующий поезд?"},
+    {he:"אֵיזוֹ תַּחֲנָה אַחֲרֵי?",tr:"EI-zo ta-cha-NA a-cha-REI?",ru:"Какая следующая станция?"},
+   ],
+   roleplay:"Купите билет туда-обратно Тель-Авив — Хайфа и спросите платформу."},
+  {title:"🗣️ Не понимаю — переспрашиваю",
+   tip:"Самая важная фраза в поездке — говорите медленнее.",
+   phrases:[
+    {he:"אֲנִי לֹא מֵבִין",tr:"a-NI lo me-VIN",ru:"Я не понимаю"},
+    {he:"דַּבֵּר לְאַט יוֹתֵר בְּבַקָּשָׁה",tr:"da-BER le-AT yo-TER be-va-ka-SHA",ru:"Говорите медленнее, пожалуйста"},
+    {he:"אַתָּה מְדַבֵּר רוּסִית?",tr:"a-TA me-da-BER ru-SIT?",ru:"Вы говорите по-русски?"},
+    {he:"תִּכְתֹּב לִי בְּבַקָּשָׁה",tr:"tich-TOV li be-va-ka-SHA",ru:"Напишите мне, пожалуйста"},
+    {he:"אֲנִי לוֹמֵד עִבְרִית",tr:"a-NI lo-MED iv-RIT",ru:"Я учу иврит"},
+   ],
+   roleplay:"Вас что-то спрашивают — попросите повторить медленно и написать."},
+  {title:"📞 Заказ еды и доставка",
+   tip:"Wolt и 10bis — главные приложения доставки в Израиле.",
+   phrases:[
+    {he:"עַד מָתַי אַתֶּם פְּתוּחִים?",tr:"ad ma-TAI a-TEM ptu-CHIM?",ru:"До скольких вы открыты?"},
+    {he:"אֲנִי רוֹצֶה לְהַזְמִין פִּיצָּה",tr:"a-NI ro-TSE le-haz-MIN pi-TSA",ru:"Хочу заказать пиццу"},
+    {he:"הַכְּתֹבֶת שֶׁלִּי הִיא...",tr:"ha-kto-VET she-LI hi...",ru:"Мой адрес..."},
+    {he:"כַּמָּה זְמַן הַמִּשְׁלוֹחַ?",tr:"KA-ma zman ha-mish-LO-ach?",ru:"Сколько ждать доставку?"},
+    {he:"בְּלִי בָּשָׂר בְּבַקָּשָׁה",tr:"be-LI ba-SAR be-va-ka-SHA",ru:"Без мяса, пожалуйста"},
+   ],
+   roleplay:"Позвоните в пиццерию: заказ, адрес, уточнить без острого."},
+  {title:"🔁 Комбо-урок недели 3", combined:true,
+   tip:"Рынок + поезд + понимание + доставка — неделя 3.",
+   phrases:[
+    {he:"כַּמָּה עוֹלֶה קִילוֹ? זֶה יָקָר",tr:"KA-ma o-LE ki-LO? ze ya-KAR",ru:"Сколько кило? Дорого"},
+    {he:"כַּרְטִיס הָלוֹךְ-חָזוֹר לְחֵיפָה",tr:"kar-TIS ha-LOCH cha-ZOR le-CHEI-fa",ru:"Билет туда-обратно в Хайфу"},
+    {he:"אֲנִי לֹא מֵבִין, דַּבֵּר לְאַט",tr:"a-NI lo me-VIN, da-BER le-AT",ru:"Не понимаю, говорите медленно"},
+    {he:"אֲנִי רוֹצֶה לְהַזְמִין, הַכְּתֹבֶת שֶׁלִּי...",tr:"a-NI ro-TSE le-haz-MIN, ha-kto-VET she-LI...",ru:"Хочу заказать, мой адрес..."},
+    {he:"תּוֹדָה רַבָּה, לְהִתְרָאוֹת!",tr:"to-DA ra-BA, le-hit-ra-OT!",ru:"Большое спасибо, до свидания!"},
+   ],
+   roleplay:"Рынок — поезд — разговор — заказ ужина."},
+]},
+{week:4, title:"Деньги, здоровье и покупки", days:[
+  {title:"🏧 Банкомат и деньги",
+   tip:"В Израиле шекель NIS. Банкомат — кас-по-МАТ.",
+   phrases:[
+    {he:"אֵיפֹה כַּסְפּוֹמָט?",tr:"EI-fo kas-po-MAT?",ru:"Где банкомат?"},
+    {he:"אֲנִי רוֹצֶה לִמְשֹׁךְ מְזוּמָן",tr:"a-NI ro-TSE lim-SHOCH me-zu-MAN",ru:"Хочу снять наличные"},
+    {he:"אֶפְשָׁר לְשַׁלֵּם בְּכַרְטִיס?",tr:"ef-SHAR le-sha-LEM be-kar-TIS?",ru:"Можно платить картой?"},
+    {he:"קַבָּלָה בְּבַקָּשָׁה",tr:"ka-ba-LA be-va-ka-SHA",ru:"Чек, пожалуйста"},
+    {he:"מֵאָה שְׁקָלִים",tr:"me-A shka-LIM",ru:"Сто шекелей"},
+   ],
+   roleplay:"Снимите деньги в банкомате и заплатите картой."},
+  {title:"👕 Одежда и примерочная",
+   tip:"Торговые центры: Dizengoff Center, Azrieli.",
+   phrases:[
+    {he:"אֶפְשָׁר לְמַדֵּד?",tr:"ef-SHAR le-ma-DED?",ru:"Можно примерить?"},
+    {he:"גֹּדֶל M / L / XL",tr:"GO-del M / L / XL",ru:"Размер M / L / XL"},
+    {he:"זֶה לֹא מַתְאִים לִי",tr:"ze lo mat-IM li",ru:"Мне не подходит"},
+    {he:"יֵשׁ צֶבַע אַחֵר?",tr:"yesh TSE-va a-CHER?",ru:"Есть другой цвет?"},
+    {he:"אֲנִי אֶקַּח אוֹתוֹ",tr:"a-NI e-KACH o-TO",ru:"Я возьму это"},
+   ],
+   roleplay:"Примерьте футболку, спросите размер побольше."},
+  {title:"🏥 Здоровье",
+   tip:"Скорая помощь — 101. Magen David Adom.",
+   phrases:[
+    {he:"אֲנִי צָרִיךְ רוֹפֵא",tr:"a-NI tsa-RICH ro-FE",ru:"Мне нужен врач"},
+    {he:"כּוֹאֵב לִי הַבֶּטֶן",tr:"ko-EV li ha-BE-ten",ru:"У меня болит живот"},
+    {he:"יֵשׁ לָכֶם תַּחְבֹּשֶׁת?",tr:"yesh LA-chem tach-BO-shet?",ru:"Есть бинт?"},
+    {he:"אֲנִי אַלֶּרְגִי לְ...",tr:"a-NI a-LER-gi le...",ru:"У меня аллергия на..."},
+    {he:"אֵיפֹה חֶדֶר הַמִּיּוּן?",tr:"EI-fo CHE-der ha-mi-YUN?",ru:"Где приёмный покой?"},
+   ],
+   roleplay:"В аптеке: болит живот, нужно обезболивающее."},
+  {title:"🤝 Светская беседа",
+   tip:"Израильтяне открытые — не стесняйтесь разговаривать!",
+   phrases:[
+    {he:"מַה שְּׁלוֹמְךָ?",tr:"ma shlo-MCha?",ru:"Как дела?"},
+    {he:"הַכֹּל טוֹב, תּוֹדָה",tr:"ha-KOL tov, to-DA",ru:"Всё хорошо, спасибо"},
+    {he:"מֵאַיִן אַתָּה?",tr:"me-A-yin a-TA?",ru:"Откуда ты?"},
+    {he:"אֲנִי מֵרוּסְיָה",tr:"a-NI me-rus-YA",ru:"Я из России"},
+    {he:"נָעִים מְאֹד",tr:"na-IM me-OD",ru:"Очень приятно"},
+   ],
+   roleplay:"Разговоритесь с попутчиком в автобусе."},
+  {title:"🔁 Комбо-урок недели 4", combined:true,
+   tip:"Деньги + одежда + здоровье + знакомство.",
+   phrases:[
+    {he:"אֶפְשָׁר לְשַׁלֵּם בְּכַרְטִיס? קַבָּלָה בְּבַקָּשָׁה",tr:"ef-SHAR le-sha-LEM be-kar-TIS? ka-ba-LA be-va-ka-SHA",ru:"Картой? Чек пожалуйста"},
+    {he:"יֵשׁ גֹּדֶל L? זֶה לֹא מַתְאִים לִי",tr:"yesh GO-del L? ze lo mat-IM li",ru:"Есть L? Мне не подходит"},
+    {he:"כּוֹאֵב לִי הָרֹאשׁ, יֵשׁ תְּרוּפָה?",tr:"ko-EV li ha-ROSH, yesh tru-FA?",ru:"Голова болит, есть таблетка?"},
+    {he:"מַה שְּׁלוֹמְךָ? אֲנִי מֵרוּסְיָה, נָעִים מְאֹד",tr:"ma shlo-MCha? a-NI me-rus-YA, na-IM me-OD",ru:"Как дела? Из России, очень приятно"},
+    {he:"הַכֹּל טוֹב, תּוֹדָה רַבָּה!",tr:"ha-KOL tov, to-DA ra-BA!",ru:"Всё хорошо, большое спасибо!"},
+   ],
+   roleplay:"Банк — магазин одежды — аптека — разговор с местным."},
+]},
+{week:5, title:"Экстренные ситуации и навигация", days:[
+  {title:"🗺️ Потерялся в городе",
+   tip:"Google Maps отлично работает в Израиле, но иногда нужно спросить.",
+   phrases:[
+    {he:"אֲנִי אָבוּד",tr:"a-NI a-VUD",ru:"Я потерялся"},
+    {he:"אֵיפֹה הַתַּחֲנָה הַמֶּרְכָּזִית?",tr:"EI-fo ha-ta-cha-NA ha-mer-ka-ZIT?",ru:"Где центральный автовокзал?"},
+    {he:"תּוּכַל לַעֲזֹר לִי?",tr:"tu-CHAL la-a-ZOR li?",ru:"Можете мне помочь?"},
+    {he:"כַּמָּה דַּקּוֹת לִנְסֹעַ?",tr:"KA-ma da-KOT lin-SO-a?",ru:"Сколько минут ехать?"},
+   ],
+   roleplay:"Вы потерялись в Иерусалиме и спрашиваете дорогу."},
+  {title:"⚡ Чрезвычайные ситуации",
+   tip:"Полиция 100, скорая 101, пожарная 102.",
+   phrases:[
+    {he:"עֶזְרָה!",tr:"ez-RA!",ru:"Помогите!"},
+    {he:"הַזְמִינוּ אַמְבּוּלַנְס!",tr:"haz-mi-NU am-bu-LANS!",ru:"Вызовите скорую!"},
+    {he:"גָּנְבוּ לִי אֶת הָאַרְנָק",tr:"gan-VU li et ha-ar-NAK",ru:"У меня украли кошелёк"},
+    {he:"אֲנִי צָרִיךְ אֶת הַקּוֹנְסוּלְיָה",tr:"a-NI tsa-RICH et ha-kon-su-LYA",ru:"Мне нужно консульство"},
+    {he:"תּוֹדָה שֶׁעָזַרְתָּ לִי!",tr:"to-DA she-a-zar-TA li!",ru:"Спасибо, что помогли!"},
+   ],
+   roleplay:"Украли телефон — идёте в полицейский участок."},
+  {title:"📱 SIM-карта и интернет",
+   tip:"SIM-карты: Hot Mobile, Cellcom, Partner — в аэропорту и везде.",
+   phrases:[
+    {he:"אֵיפֹה אֶפְשָׁר לִקְנוֹת כַּרְטִיס SIM?",tr:"EI-fo ef-SHAR lik-NOT kar-TIS SIM?",ru:"Где купить SIM-карту?"},
+    {he:"הַסּוֹלְלָה שֶׁלִּי מְרוּקֶּנֶת",tr:"ha-so-le-LA she-LI me-ru-KE-net",ru:"У меня сел аккумулятор"},
+    {he:"יֵשׁ לָכֶם מַטְעֵן?",tr:"yesh LA-chem mat-EN?",ru:"Есть зарядное устройство?"},
+    {he:"מַה הַסִּיסְמָא לְוַוי-פַיי?",tr:"ma ha-sis-MA le-VAI-fai?",ru:"Какой пароль от Wi-Fi?"},
+   ],
+   roleplay:"В кафе: попросите пароль от Wi-Fi и зарядное."},
+  {title:"🌊 Пляж и отдых",
+   tip:"Пляжи Тель-Авива бесплатны. Сезон — июнь–октябрь.",
+   phrases:[
+    {he:"אֵיפֹה הַחוֹף?",tr:"EI-fo ha-CHOF?",ru:"Где пляж?"},
+    {he:"יֵשׁ מִקְלַחַת כָּאן?",tr:"yesh mik-LA-chat kan?",ru:"Есть душ здесь?"},
+    {he:"אֵיפֹה אֶפְשָׁר לִשְׂכֹּר כִּסֵּא?",tr:"EI-fo ef-SHAR lis-KOR ki-SE?",ru:"Где взять шезлонг?"},
+    {he:"מַיִם בְּבַקָּשָׁה",tr:"MA-yim be-va-ka-SHA",ru:"Воды, пожалуйста"},
+   ],
+   roleplay:"На пляже: аренда шезлонга и вода."},
+  {title:"🔁 Комбо-урок недели 5", combined:true,
+   tip:"Навигация + экстренные + телефон + пляж.",
+   phrases:[
+    {he:"אֲנִי אָבוּד, אֵיפֹה הַמַּשְׁטָרָה?",tr:"a-NI a-VUD, EI-fo ha-mish-ta-RA?",ru:"Я потерялся, где полиция?"},
+    {he:"גָּנְבוּ לִי אֶת הָאַרְנָק, עֶזְרָה!",tr:"gan-VU li et ha-ar-NAK, ez-RA!",ru:"Украли кошелёк, помогите!"},
+    {he:"הַסּוֹלְלָה מְרוּקֶּנֶת, מַה הַסִּיסְמָא?",tr:"ha-so-le-LA me-ru-KE-net, ma ha-sis-MA?",ru:"Телефон разряжен, какой пароль?"},
+    {he:"אֵיפֹה הַחוֹף? כַּמָּה דַּקּוֹת?",tr:"EI-fo ha-CHOF? KA-ma da-KOT?",ru:"Где пляж? Сколько минут?"},
+    {he:"תּוֹדָה שֶׁעָזַרְתָּ לִי!",tr:"to-DA she-a-zar-TA li!",ru:"Спасибо, что помогли!"},
+   ],
+   roleplay:"Украли кошелёк — полиция — кафе с Wi-Fi — пляж."},
+]},
+{week:6, title:"Рестораны, религия и досуг", days:[
+  {title:"🥙 Израильская кухня",
+   tip:"Хумус, фалафель, шаурма — обязательно попробуйте!",
+   phrases:[
+    {he:"חוּמוּס עִם הַכֹּל",tr:"CHU-mus im ha-KOL",ru:"Хумус со всем"},
+    {he:"פָּלָאפֶל בְּפִיתָּה",tr:"fa-la-FEL be-pi-TA",ru:"Фалафель в пите"},
+    {he:"שָׁוַארְמָה בְּלַחְמַנְיָה",tr:"sha-WAR-ma be-lach-ma-NYA",ru:"Шаурма в булочке"},
+    {he:"בְּלִי חָרִיף בְּבַקָּשָׁה",tr:"be-LI cha-RIF be-va-ka-SHA",ru:"Без острого, пожалуйста"},
+    {he:"מַה מְמֻלָּץ?",tr:"ma me-mu-LATS?",ru:"Что рекомендуете?"},
+   ],
+   roleplay:"Шаурмечная: закажите шаурму без острого."},
+  {title:"🕍 Религиозные места",
+   tip:"В синагогу в шортах не пустят. Ярмулку дают при входе.",
+   phrases:[
+    {he:"שַׁבָּת שָׁלוֹם",tr:"sha-BAT sha-LOM",ru:"Доброй субботы"},
+    {he:"חַג שָׂמֵחַ",tr:"chag sa-ME-ach",ru:"Хорошего праздника"},
+    {he:"אֶפְשָׁר לְהִכָּנֵס?",tr:"ef-SHAR le-hi-ka-NES?",ru:"Можно войти?"},
+    {he:"אֵיפֹה הַכֹּתֶל הַמַּעֲרָבִי?",tr:"EI-fo ha-KO-tel ha-ma-a-ra-VI?",ru:"Где Стена плача?"},
+    {he:"מַה הַשָּׁעָה פּוֹתְחִים?",tr:"ma ha-SHA-a po-TCHIM?",ru:"В котором часу открывают?"},
+   ],
+   roleplay:"У Стены плача — войдите, возьмите ярмулку."},
+  {title:"🎶 Ночная жизнь Тель-Авива",
+   tip:"Тель-Авив входит в топ-10 городов мира по ночной жизни.",
+   phrases:[
+    {he:"אֵיפֹה יֵשׁ בָּר?",tr:"EI-fo yesh BAR?",ru:"Где есть бар?"},
+    {he:"כַּמָּה עוֹלֶה הַכְּנִיסָה?",tr:"KA-ma o-LE ha-kni-SA?",ru:"Сколько стоит вход?"},
+    {he:"יֵשׁ הַיּוֹם מוּזִיקָה חַיָּה?",tr:"yesh ha-YOM mu-zi-KA cha-YA?",ru:"Сегодня живая музыка?"},
+    {he:"כּוֹס יַיִן אָדֹם",tr:"kos YA-yin a-DOM",ru:"Бокал красного вина"},
+    {he:"לְחַיִּים!",tr:"le-cha-YIM!",ru:"За здоровье!"},
+   ],
+   roleplay:"В баре: живая музыка и бокал вина."},
+  {title:"🔢 Числа и цены",
+   tip:"Числа помогают в ценах, времени и адресах.",
+   phrases:[
+    {he:"אֶחָד, שְׁנַיִם, שָׁלוֹשׁ",tr:"e-CHAD, shna-YIM, sha-LOSH",ru:"Один, два, три"},
+    {he:"אַרְבַּע, חָמֵשׁ, שֵׁשׁ",tr:"ar-BA, cha-MESH, shesh",ru:"Четыре, пять, шесть"},
+    {he:"שֶׁבַע, שְׁמוֹנֶה, תֵּשַׁע, עֶשֶׂר",tr:"SHE-va, shmo-NE, TE-sha, E-ser",ru:"Семь, восемь, девять, десять"},
+    {he:"מֵאָה / אֶלֶף",tr:"me-A / E-lef",ru:"Сто / Тысяча"},
+    {he:"חֲמִשִּׁים שְׁקָלִים",tr:"cha-mi-SHIM shka-LIM",ru:"Пятьдесят шекелей"},
+   ],
+   roleplay:"Произнесите числа от 1 до 10 и назовите цену."},
+  {title:"🔁 Комбо-урок недели 6", combined:true,
+   tip:"Еда + религия + ночная жизнь + числа.",
+   phrases:[
+    {he:"פָּלָאפֶל בְּפִיתָּה בְּלִי חָרִיף",tr:"fa-la-FEL be-pi-TA be-LI cha-RIF",ru:"Фалафель без острого"},
+    {he:"שַׁבָּת שָׁלוֹם! אֶפְשָׁר לְהִכָּנֵס?",tr:"sha-BAT sha-LOM! ef-SHAR le-hi-ka-NES?",ru:"Доброй субботы! Можно войти?"},
+    {he:"יֵשׁ הַיּוֹם מוּזִיקָה חַיָּה?",tr:"yesh ha-YOM mu-zi-KA cha-YA?",ru:"Живая музыка сегодня?"},
+    {he:"חֲמִשִּׁים שְׁקָלִים, לְחַיִּים!",tr:"cha-mi-SHIM shka-LIM, le-cha-YIM!",ru:"Пятьдесят шекелей, за здоровье!"},
+    {he:"תּוֹדָה, הַיּוֹם הָיָה נִפְלָא!",tr:"to-DA, ha-YOM ha-YA nif-LA!",ru:"Спасибо, сегодня было чудесно!"},
+   ],
+   roleplay:"Рынок — синагога — шаурма — бар с живой музыкой."},
+]},
+{week:7, title:"Аренда, природа и почта", days:[
+  {title:"🔑 Аренда квартиры",
+   tip:"Лучшие сайты аренды: Yad2.co.il и Madlan.co.il.",
+   phrases:[
+    {he:"כַּמָּה עוֹלֶה שְׂכִירוּת לְחֹדֶשׁ?",tr:"KA-ma o-LE sche-chi-RUT le-CHO-desh?",ru:"Сколько аренда в месяц?"},
+    {he:"הַדִּירָה רָהוּטָה?",tr:"ha-di-RA ra-HU-ta?",ru:"Квартира с мебелью?"},
+    {he:"כַּמָּה חֲדָרִים?",tr:"KA-ma cha-da-RIM?",ru:"Сколько комнат?"},
+    {he:"יֵשׁ חֲנִיָּה?",tr:"yesh cha-ni-YA?",ru:"Есть парковка?"},
+    {he:"מָתַי אֶפְשָׁר לְהִכָּנֵס?",tr:"ma-TAI ef-SHAR le-hi-ka-NES?",ru:"Когда можно въехать?"},
+   ],
+   roleplay:"Звонок по объявлению: цена, мебель, парковка."},
+  {title:"🔧 Поломки в квартире",
+   tip:"Хозяин квартиры — ба-АЛЬ ха-ба-ЙИТ.",
+   phrases:[
+    {he:"סָתוּם הַכִּיּוֹר",tr:"sa-TUM ha-ki-YOR",ru:"Раковина забита"},
+    {he:"אֵין חַשְׁמַל",tr:"ein chash-MAL",ru:"Нет электричества"},
+    {he:"הַבּוֹיְלֶר שָׁבוּר",tr:"ha-BOY-ler sha-VUR",ru:"Бойлер сломан"},
+    {he:"מָתַי יָבוֹא הַשְּׁרַבְרָב?",tr:"ma-TAI ya-VO ha-shrav-RAV?",ru:"Когда придёт сантехник?"},
+    {he:"זֶה דָּחוּף",tr:"ze da-CHUF",ru:"Это срочно"},
+   ],
+   roleplay:"Нет воды — звоните хозяину срочно."},
+  {title:"📦 Почта и посылки",
+   tip:"Israel Post — медленная. DHL/FedEx работают быстрее.",
+   phrases:[
+    {he:"אֵיפֹה הַדֹּאַר?",tr:"EI-fo ha-DO-ar?",ru:"Где почта?"},
+    {he:"חֲבִילָה בִּשְׁבִילִי",tr:"cha-vi-LA bish-vi-LI",ru:"Посылка для меня"},
+    {he:"כַּמָּה עוֹלֶה שְׁלִיחָה לְרוּסְיָה?",tr:"KA-ma o-LE shli-CHA le-rus-YA?",ru:"Сколько стоит отправка в Россию?"},
+    {he:"אֵיפֹה אֲנִי חוֹתֵם?",tr:"EI-fo a-NI cho-TEM?",ru:"Где мне подписать?"},
+   ],
+   roleplay:"На почте: получить посылку, спросить про отправку."},
+  {title:"🌿 Природа и экскурсии",
+   tip:"Мёртвое море, Масада, Рамон — три обязательных маршрута.",
+   phrases:[
+    {he:"יֵשׁ סִיּוּר בְּאַנְגְּלִית?",tr:"yesh si-UR be-ang-LIT?",ru:"Есть экскурсия на английском?"},
+    {he:"כַּמָּה זְמַן הַטִּיּוּל?",tr:"KA-ma zman ha-ti-YUL?",ru:"Сколько длится прогулка?"},
+    {he:"אֵיפֹה יָם הַמֶּלַח?",tr:"EI-fo yam ha-ME-lach?",ru:"Где Мёртвое море?"},
+    {he:"אֶפְשָׁר לִצְלֹם?",tr:"ef-SHAR lits-LOM?",ru:"Можно фотографировать?"},
+   ],
+   roleplay:"Заказывайте экскурсию на Мёртвое море."},
+  {title:"🔁 Комбо-урок недели 7", combined:true,
+   tip:"Аренда + поломки + почта + природа.",
+   phrases:[
+    {he:"כַּמָּה עוֹלֶה שְׂכִירוּת? יֵשׁ חֲנִיָּה?",tr:"KA-ma o-LE sche-chi-RUT? yesh cha-ni-YA?",ru:"Сколько аренда? Есть парковка?"},
+    {he:"אֵין חַשְׁמַל, זֶה דָּחוּף",tr:"ein chash-MAL, ze da-CHUF",ru:"Нет света, это срочно"},
+    {he:"חֲבִילָה בִּשְׁבִילִי בַּדֹּאַר",tr:"cha-vi-LA bish-vi-LI ba-DO-ar",ru:"На почте посылка для меня"},
+    {he:"אֵיפֹה יָם הַמֶּלַח? יֵשׁ סִיּוּר?",tr:"EI-fo yam ha-ME-lach? yesh si-UR?",ru:"Где Мёртвое море? Есть экскурсия?"},
+    {he:"אֶפְשָׁר לִצְלֹם? תּוֹדָה רַבָּה!",tr:"ef-SHAR lits-LOM? to-DA ra-BA!",ru:"Можно фотографировать? Спасибо!"},
+   ],
+   roleplay:"Звонок хозяину — почта — Мёртвое море."},
+]},
+{week:8, title:"Финальная подготовка", days:[
+  {title:"✈️ Аэропорт на вылет",
+   tip:"Аэропорт Бен-Гурион — приезжайте за 3 часа.",
+   phrases:[
+    {he:"אֵיפֹה דַּלְפַּק הַצֶּק-אִין?",tr:"EI-fo dal-PAK ha-chek-IN?",ru:"Где стойка регистрации?"},
+    {he:"יֵשׁ לִי טִיסָה בְּשָׁעָה...",tr:"yesh li ti-SA be-SHA-a...",ru:"У меня рейс в..."},
+    {he:"אֵיפֹה בִּקּוֹרֶת הַדַּרְכּוֹן?",tr:"EI-fo bi-KO-ret ha-dar-KON?",ru:"Где паспортный контроль?"},
+    {he:"מַה הַשַּׁעַר שֶׁלִּי?",tr:"ma ha-SHA-ar she-LI?",ru:"Какой мой гейт?"},
+    {he:"הַטִּיסָה בִּזְמַן?",tr:"ha-ti-SA bi-ZMAN?",ru:"Рейс по расписанию?"},
+   ],
+   roleplay:"Регистрация — паспортный контроль — гейт."},
+  {title:"🛃 Паспортный контроль",
+   tip:"Отвечайте коротко и уверенно.",
+   phrases:[
+    {he:"אֲנִי תַּיָּר",tr:"a-NI ta-YAR",ru:"Я турист"},
+    {he:"אֲנִי כָּאן לְשְׁבוּעַיִם",tr:"a-NI kan le-shvu-A-yim",ru:"Я здесь на две недели"},
+    {he:"שָׁהִיתִי בְּמָלוֹן",tr:"sha-HI-ti be-ma-LON",ru:"Я жил в отеле"},
+    {he:"אֵין לִי מָה לְהַצְהִיר",tr:"ein li ma le-hats-HIR",ru:"Мне нечего декларировать"},
+    {he:"הִנֵּה הַדַּרְכּוֹן שֶׁלִּי",tr:"hi-NE ha-dar-KON she-LI",ru:"Вот мой паспорт"},
+   ],
+   roleplay:"Пройдите паспортный контроль."},
+  {title:"🌆 Тель-Авив: лучшие места",
+   tip:"Обязательно: Яффа, рынок Кармель, Флорентин, набережная.",
+   phrases:[
+    {he:"אֵיפֹה יָפוֹ הָעַתִּיקָה?",tr:"EI-fo ya-FO ha-a-ti-KA?",ru:"Где Старая Яффа?"},
+    {he:"זֶה מָקוֹם יָפֶה",tr:"ze ma-KOM ya-FE",ru:"Это красивое место"},
+    {he:"אֶפְשָׁר לְהִצְטַלֵּם יַחַד?",tr:"ef-SHAR le-hits-ta-LEM ya-CHAD?",ru:"Можно сфотографироваться вместе?"},
+    {he:"אֲנִי אוֹהֵב אֶת יִשְׂרָאֵל",tr:"a-NI o-HEV et yis-ra-EL",ru:"Я люблю Израиль"},
+   ],
+   roleplay:"Гуляете по Яффе — спрашиваете про достопримечательности."},
+  {title:"🏆 Финальный диалог", combined:true,
+   tip:"Последний урок — вы готовы к Израилю!",
+   phrases:[
+    {he:"שָׁלוֹם! אֲנִי תַּיָּר מֵרוּסְיָה",tr:"sha-LOM! a-NI ta-YAR me-rus-YA",ru:"Привет! Я турист из России"},
+    {he:"אֵיפֹה אֶפְשָׁר לֶאֱכֹל פָּלָאפֶל?",tr:"EI-fo ef-SHAR le-e-CHOL fa-la-FEL?",ru:"Где можно поесть фалафель?"},
+    {he:"תּוֹדָה, הַכֹּל טָעִים מְאֹד!",tr:"to-DA, ha-KOL ta-IM me-OD!",ru:"Спасибо, всё очень вкусно!"},
+    {he:"אֲנִי מְדַבֵּר קְצָת עִבְרִית",tr:"a-NI me-da-BER ktsat iv-RIT",ru:"Я немного говорю на иврите"},
+    {he:"אֲנִי אוֹהֵב אֶת יִשְׂרָאֵל, לְהִתְרָאוֹת!",tr:"a-NI o-HEV et yis-ra-EL, le-hit-ra-OT!",ru:"Люблю Израиль, до свидания!"},
+   ],
+   roleplay:"Полный диалог с местным: познакомьтесь, поешьте, попрощайтесь."},
+  {title:"🌟 Сертификат уверенности",
+   tip:"Вы прошли полный курс. Добро пожаловать в Израиль!",
+   phrases:[
+    {he:"אֲנִי מְדַבֵּר עִבְרִית!",tr:"a-NI me-da-BER iv-RIT!",ru:"Я говорю на иврите!"},
+    {he:"יִשְׂרָאֵל, אֲנִי בָּא!",tr:"yis-ra-EL, a-NI BA!",ru:"Израиль, я еду!"},
+    {he:"חָזָק וּבָרוּךְ!",tr:"cha-ZAK u-va-RUCH!",ru:"Будь силён и благословен!"},
+   ],
+   roleplay:"Произнесите вслух с улыбкой!"},
+]},
+];
+
+
+// ─────────── НОВОСТИ ───────────
+// NEWS[w][d] = 5 новостей для недели w, дня d (каждый урок — свои новости)
+var NEWS = [
+[// ═══ НЕДЕЛЯ 1 ═══
+[// н1 д1 — Приветствия
+  {cat:"weather",label:"☀️ Погода",
+   he:"היום חם מאוד בתל אביב. הטמפרטורה היא שלושים וחמש מעלות. מומלץ לשתות מים.",
+   tr:"ha-YOM CHAM me-OD be-tel a-VIV. ha-tem-pe-ra-TU-ra hi shlo-SHIM ve-cha-MESH ma-a-LOT. mu-MLAS lish-TOT MA-yim.",
+   ru:"Сегодня в Тель-Авиве очень жарко. Температура тридцать пять градусов. Рекомендуется пить воду."},
+  {cat:"sport",label:"⚽ Спорт",
+   he:"מכבי תל אביב ניצחה אמש בכדורגל. התוצאה הייתה שלושה לאחד. האצטדיון היה מלא.",
+   tr:"ma-ka-BI tel a-VIV nits-CHA E-mesh be-ka-du-RE-gel. ha-to-tsa-A hay-TA shlo-SHA le-e-CHAD. ha-ats-ta-di-ON ha-YA ma-LE.",
+   ru:"Вчера «Маккаби Тель-Авив» выиграли в футбол. Счёт три — один. Стадион был полон."},
+  {cat:"culture",label:"🎭 Культура",
+   he:"היום נפתחה תערוכה חדשה במוזיאון תל אביב. האמן בא מפריז. הכניסה חינם.",
+   tr:"ha-YOM nif-te-CHA ta-a-ru-CHA cha-da-SHA be-mu-ze-ON tel a-VIV. ha-a-MAN ba me-pa-RIZ. ha-kni-SA chi-NAM.",
+   ru:"Сегодня в музее Тель-Авива открылась новая выставка. Художник из Парижа. Вход бесплатный."},
+  {cat:"science",label:"🔬 Наука",
+   he:"חוקרים ישראלים פיתחו תרופה חדשה נגד כאב. היא עברה בהצלחה בניסויים. המחקר פורסם היום.",
+   tr:"cho-ke-RIM yis-re-e-LIM pi-te-CHU tru-FA cha-da-SHA NE-ged ke-EV. hi av-RA be-hats-la-CHA be-ni-su-YIM. ha-mech-KAR pur-SAM ha-YOM.",
+   ru:"Израильские учёные разработали новое обезболивающее. Испытания прошли успешно. Исследование опубликовано сегодня."},
+  {cat:"politics",label:"🏛️ Политика",
+   he:"ראש הממשלה נפגש היום עם נשיא ארצות הברית. הם דיברו על שיתוף פעולה. הפגישה הייתה בירושלים.",
+   tr:"rosh ha-mem-sha-LA naf-GASH ha-YOM im ne-SI ar-TSOT ha-brit. hem dib-RU al shi-TUF pe-u-LA. ha-pgi-SHA hay-TA bi-ru-sha-LA-yim.",
+   ru:"Глава правительства встретился с президентом США. Обсудили сотрудничество. Встреча прошла в Иерусалиме."},
+],
+[// н1 д2 — Аэропорт
+  {cat:"weather",label:"🌤️ Погода",
+   he:"מחר יהיה קריר בחיפה. הטמפרטורה תרד לעשרים ושתיים מעלות. יתכן גשם קל.",
+   tr:"ma-CHAR yih-YE ka-RIR be-CHEI-fa. ha-tem-pe-ra-TU-ra te-RED le-es-RIM u-shta-YIM ma-a-LOT. yit-ACHEN GE-shem kal.",
+   ru:"Завтра в Хайфе будет прохладно. Температура упадёт до двадцати двух градусов. Возможен лёгкий дождь."},
+  {cat:"sport",label:"🏊 Спорт",
+   he:"שחיין ישראלי זכה במדל כסף באולימפיאדה. זה היה המדל הראשון לישראל בשחייה. העם שמח.",
+   tr:"scha-YAN yis-re-e-LI za-CHA be-me-DAL KE-sef be-o-lim-PYA-da. ze ha-YA ha-me-DAL ha-ri-SHON le-yis-ra-EL be-schi-YA. ha-AM sa-ME-ach.",
+   ru:"Израильский пловец завоевал серебряную медаль на Олимпиаде. Первая медаль Израиля в плавании. Народ рад."},
+  {cat:"culture",label:"🎵 Культура",
+   he:"זמרת ישראלית תשיר השבת בתל אביב. הכרטיסים כלו. זה הקונצרט השלישי שלה השנה.",
+   tr:"za-ME-ret yis-re-e-LIT ta-SHIR ha-sha-BAT be-tel a-VIV. ha-kar-ti-SIM ka-LU. ze ha-kon-TSERT ha-shli-SHI she-LAH ha-sha-NA.",
+   ru:"Израильская певица выступит в субботу. Билеты распроданы. Это её третий концерт в этом году."},
+  {cat:"science",label:"🚀 Наука",
+   he:"חברת חלל ישראלית שיגרה לוויין חדש לחלל. הלוויין יצלם את כדור הארץ מלמעלה. השיגור היה מוצלח.",
+   tr:"chev-RAT cha-LAL yis-re-e-LIT shig-RA lav-YAN cha-DASH la-cha-LAL. ha-lav-YAN ye-tsa-LEM et ka-DUR ha-A-rets mi-le-MA-la. ha-shi-GUR ha-YA mu-TSLACH.",
+   ru:"Израильская компания запустила новый спутник. Он будет фотографировать Землю. Запуск успешный."},
+  {cat:"politics",label:"🌍 Политика",
+   he:"שר החוץ נסע לברלין לפגישה עם שר החוץ הגרמני. הם חתמו על הסכם חדש. ההסכם חשוב לשני הצדדים.",
+   tr:"sar ha-CHUTS na-SA le-ber-LIN li-pgi-SHA im sar ha-CHUTS ha-ger-MA-ni. hem chat-MU al hes-KEM cha-DASH. ha-hes-KEM cha-SHUV li-shnei ha-tsa-da-DIM.",
+   ru:"Министр иностранных дел поехал в Берлин. Подписали новое соглашение. Оно важно для обеих сторон."},
+],
+[// н1 д3 — Автобус
+  {cat:"weather",label:"🌧️ Погода",
+   he:"הלילה יהיה גשם בצפון הארץ. בחיפה הטמפרטורה תרד לעשרים מעלות. בדרום יהיה יבש.",
+   tr:"ha-LAY-la yih-YE GE-shem be-tsa-FON ha-A-rets. be-CHEI-fa ha-tem-pe-ra-TU-ra te-RED le-es-RIM ma-a-LOT. be-da-ROM yih-YE ya-VESH.",
+   ru:"Ночью на севере страны пройдёт дождь. В Хайфе похолодает до двадцати градусов. На юге сухо."},
+  {cat:"sport",label:"🚌 Спорт",
+   he:"קבוצת הכדורסל של מכבי תל אביב ניצחה אמש. המשחק היה מרגש מאוד. הקהל עמד ומחא כפיים.",
+   tr:"kvu-TSAT ha-ka-dur-SAL shel ma-ka-BI tel a-VIV nits-CHA E-mesh. ha-mis-CHAK ha-YA me-ra-GESH me-OD. ha-ka-HAL a-MAD u-ma-CHA ka-PA-yim.",
+   ru:"Баскетбольная команда Маккаби Тель-Авив выиграла вчера. Игра была очень захватывающей. Зрители аплодировали стоя."},
+  {cat:"culture",label:"📚 Культура",
+   he:"ספר חדש של סופרת ישראלית יצא לאור. הרומן מספר על חיים בתל אביב. כבר נמכרו אלף עותקים.",
+   tr:"SE-fer cha-DASH shel so-FE-ret yis-re-e-LIT ya-TSA la-OR. ha-ro-MAN me-sa-PER al cha-YIM be-tel a-VIV. ke-VAR nim-ke-RU E-lef o-ta-KIM.",
+   ru:"Вышла новая книга израильской писательницы. Роман о жизни в Тель-Авиве. Уже продана тысяча экземпляров."},
+  {cat:"science",label:"💊 Наука",
+   he:"מדענים ישראלים גילו חיידק חדש שעוזר לצמחים לגדול. זה יכול לשפר את החקלאות. המחקר פורסם בכתב עת מדעי.",
+   tr:"mad-a-NIM yis-re-e-LIM gi-LU chayd-AK cha-DASH she-o-ZER le-tsma-CHIM lig-DOL. ze ya-CHOL le-sha-PER et ha-chak-la-UT. ha-mech-KAR pur-SAM be-khe-tev ET ma-da-I.",
+   ru:"Учёные открыли бактерию, помогающую растениям. Это улучшит сельское хозяйство. Исследование в научном журнале."},
+  {cat:"politics",label:"🗳️ Политика",
+   he:"הכנסת הצביעה היום על חוק חדש להגנת עובדים. החוק עבר ברוב גדול. הוא ייכנס לתוקף בחודש הבא.",
+   tr:"ha-kne-SET hits-bi-A ha-YOM al CHOK cha-DASH le-ha-ga-NAT ov-DIM. ha-CHOK a-VAR be-ROV ga-DOL. hu yi-ka-NES le-TO-kef be-CHO-desh ha-BA.",
+   ru:"Кнессет принял новый закон о защите работников. Принят большинством голосов. Вступит в силу в следующем месяце."},
+],
+[// н1 д4 — Навигация
+  {cat:"weather",label:"☀️ Погода",
+   he:"השבוע יהיה חם בכל הארץ. בתל אביב שלושים ושתיים מעלות. באילת ארבעים מעלות.",
+   tr:"ha-sha-VU-a yih-YE CHAM be-chol ha-A-rets. be-tel a-VIV shlo-SHIM u-shta-YIM ma-a-LOT. be-ei-LAT ar-ba-IM ma-a-LOT.",
+   ru:"На этой неделе жарко по всей стране. В Тель-Авиве тридцать два градуса. В Эйлате — сорок."},
+  {cat:"sport",label:"🚴 Спорт",
+   he:"מרוץ האופניים השנתי עובר דרך ירושלים. אלף רוכבים ישתתפו. המרוץ יתחיל בשמונה בבוקר.",
+   tr:"me-ROTS ha-o-fa-NA-yim ha-sha-na-TI o-VER DE-rech ye-ru-sha-LA-yim. E-lef ro-che-VIM yish-ta-te-FU. ha-me-ROTS yat-CHIL be-shmo-NE ba-BO-ker.",
+   ru:"Ежегодная велогонка проходит через Иерусалим. Тысяча участников. Старт в восемь утра."},
+  {cat:"culture",label:"🎬 Культура",
+   he:"סרט ישראלי זכה בפרס בפסטיבל קאן. הבמאי שמח מאוד. הסרט יגיע לבתי הקולנוע בקרוב.",
+   tr:"SE-ret yis-re-e-LI za-CHA be-PE-ras be-fes-ti-VAL KAN. ha-ba-MAI sa-ME-ach me-OD. ha-SE-ret ya-GI-a le-ba-TEI ha-kol-NO-a be-ka-ROV.",
+   ru:"Израильский фильм получил приз в Каннах. Режиссёр очень рад. Скоро в кинотеатрах."},
+  {cat:"science",label:"🤖 Наука",
+   he:"חברת טכנולוגיה ישראלית פיתחה רובוט חדש לסיוע לקשישים. הרובוט עוזר בבית ומונע נפילות. זה חידוש רפואי חשוב.",
+   tr:"chev-RAT tech-no-lo-GYA yis-re-e-LIT pi-te-CHA ro-BOT cha-DASH le-si-U-a lik-shi-SHIM. ha-ro-BOT o-ZER ba-BA-yit u-mo-NE-a ne-fi-LOT. ze chi-DUSH re-fu-I cha-SHUV.",
+   ru:"Израильская компания создала робота для пожилых. Помогает дома и предотвращает падения. Важное медицинское новшество."},
+  {cat:"politics",label:"🌐 Политика",
+   he:"ישראל חתמה על הסכם סחר עם שבע מדינות. זה יפתח שווקים חדשים ליצרנים ישראלים. ההסכם ייכנס לתוקף מיד.",
+   tr:"yis-ra-EL chat-MA al hes-KEM SA-char im SHE-va me-di-NOT. ze yif-TACH shva-KIM cha-da-SHIM le-yats-ra-NIM yis-re-e-LIM. ha-hes-KEM yi-ka-NES le-TO-kef mi-YAD.",
+   ru:"Израиль подписал торговое соглашение с семью странами. Откроет новые рынки. Вступит в силу немедленно."},
+],
+[// н1 д5 — Комбо
+  {cat:"weather",label:"🌈 Погода",
+   he:"הסוף שבוע יהיה נעים. שמש ועננים. הטמפרטורה תהיה עשרים ושמונה מעלות.",
+   tr:"ha-SOF sha-VU-a yih-YE na-IM. SHE-mesh ve-a-na-NIM. ha-tem-pe-ra-TU-ra tih-YE es-RIM u-shmo-NE ma-a-LOT.",
+   ru:"Выходные будут приятными. Солнце и облака. Температура двадцать восемь градусов."},
+  {cat:"sport",label:"🏆 Спорт",
+   he:"הפועל תל אביב עלתה לגמר הגביע. המשחק יהיה ביום שישי. הכרטיסים זמינים באתר.",
+   tr:"ha-po-EL tel a-VIV al-TA le-ga-MAR ha-ga-VI-a. ha-mis-CHAK yih-YE be-yom shi-SHI. ha-kar-ti-SIM zmi-NIM ba-A-tar.",
+   ru:"«Апоэль Тель-Авив» вышли в финал кубка. Матч в пятницу. Билеты на сайте."},
+  {cat:"culture",label:"🎭 Культура",
+   he:"פסטיבל הסרט בירושלים מתחיל השבוע. עשרים סרטים מכל העולם יוצגו. הכרטיסים זולים וזמינים.",
+   tr:"pes-ti-VAL ha-SE-ret bi-ru-sha-LA-yim mat-CHIL ha-sha-VU-a. es-RIM se-ra-TIM mi-kol ha-o-LAM yu-tse-GU. ha-kar-ti-SIM zo-LIM ve-zmi-NIM.",
+   ru:"В Иерусалиме начинается кинофестиваль. Двадцать фильмов со всего мира. Билеты дешёвые."},
+  {cat:"science",label:"⚡ Наука",
+   he:"ישראל תפעיל את תחנת האנרגיה השמשית הגדולה ביותר בנגב. היא תספק חשמל למיליון בתים.",
+   tr:"yis-ra-EL taf-IL et ta-cha-NAT ha-e-ner-GYA ha-she-me-SHIT ha-ge-do-LA be-yo-TER ba-NE-gev. hi te-sa-PEK chash-MAL le-mil-YON ba-TIM.",
+   ru:"Израиль запустит крупнейшую солнечную электростанцию в Негеве. Обеспечит миллион домов."},
+  {cat:"politics",label:"🕊️ Политика",
+   he:"שיחות השלום התחדשו היום בקהיר. הנציגים נפגשו לראשונה מזה חודש. העולם מחכה לתוצאות.",
+   tr:"si-CHOT ha-sha-LOM hit-chad-SHU ha-YOM be-ka-HIR. ha-na-tsi-GIM nif-ge-SHU le-ri-sho-NA me-ZE CHO-desh. ha-o-LAM me-cha-KE le-to-tsa-OT.",
+   ru:"Мирные переговоры возобновились в Каире. Встретились впервые за месяц. Мир ждёт результатов."},
+],
+],// конец недели 1
+[// ═══ НЕДЕЛЯ 2 ═══
+[// н2 д1 — Квартира
+  {cat:"weather",label:"🌩️ Погода",
+   he:"סופת חול מצפון אפריקה תגיע לישראל מחר. השמיים יהיו צהובים. מומלץ להישאר בבית.",
+   tr:"su-FAT CHOL mi-tsa-FON af-ri-KA ta-GI-a le-yis-ra-EL ma-CHAR. ha-sha-MA-yim yih-YU tse-hu-BIM. mu-MLAS le-hi-sha-ER ba-BA-yit.",
+   ru:"Завтра придёт песчаная буря из Северной Африки. Небо пожелтеет. Лучше остаться дома."},
+  {cat:"sport",label:"🥊 Спорт",
+   he:"אלוף העולם באגרוף יבוא לישראל השבוע. המאבק יתקיים בתל אביב. מחיר הכרטיסים גבוה.",
+   tr:"a-LUF ha-o-LAM be-eg-ROF ya-VO le-yis-ra-EL ha-sha-VU-a. ha-ma-a-VAK yit-ka-YEM be-tel a-VIV. me-CHIR ha-kar-ti-SIM ga-VO-ah.",
+   ru:"Чемпион мира по боксу приедет в Израиль. Поединок в Тель-Авиве. Цены на билеты высокие."},
+  {cat:"culture",label:"🏛️ Культура",
+   he:"מוזיאון ישראל בירושלים פתח תערוכה חדשה. היא מספרת על ממלכת ישראל העתיקה. הכניסה בתשלום.",
+   tr:"mu-ze-ON yis-ra-EL bi-ru-sha-LA-yim pa-TACH ta-a-ru-CHA cha-da-SHA. hi me-sa-PE-ret al mam-LE-chet yis-ra-EL ha-a-ti-KA. ha-kni-SA be-tash-LUM.",
+   ru:"Музей Израиля открыл новую выставку. О Древнем Израиле. Вход платный."},
+  {cat:"science",label:"🧬 Наука",
+   he:"חברת ביוטכנולוגיה ישראלית פיתחה בדיקה מהירה לגילוי סרטן. הבדיקה זולה ומדויקת. היא יכולה להציל אלפים.",
+   tr:"chev-RAT bi-o-tech-no-lo-GYA yis-re-e-LIT pi-te-CHA bdi-KA ma-hi-RA le-gi-LUI sar-TAN. ha-bdi-KA zo-LA u-me-du-YE-ket. hi ye-cho-LA le-ha-TSIL a-la-FIM.",
+   ru:"Компания создала быстрый тест на рак. Дешёвый и точный. Может спасти тысячи жизней."},
+  {cat:"politics",label:"🤝 Политика",
+   he:"ישראל ומרוקו חיזקו את יחסיהם הדיפלומטיים. הם פתחו שגרירות חדשה בירושלים. זה חלק מהסכמי אברהם.",
+   tr:"yis-ra-EL u-ma-RO-ko chiz-KU et ya-cha-se-HEM ha-dip-lo-ma-TI-yim. hem pa-TE-chu shgri-RUT cha-da-SHA bi-ru-sha-LA-yim. ze CHE-lek me-hes-ke-MEI av-ra-HAM.",
+   ru:"Израиль и Марокко укрепили отношения. Открыли новое посольство. Часть Соглашений Авраама."},
+],
+[// н2 д2 — Кафе
+  {cat:"weather",label:"🌤️ Погода",
+   he:"היום יהיה מעונן בחוף הים. הרוח תהיה חזקה. הים יהיה סוער.",
+   tr:"ha-YOM yih-YE me-u-NAN be-chof ha-YAM. ha-RU-ach tih-YE cha-za-KA. ha-YAM yih-YE so-ER.",
+   ru:"Сегодня облачно на побережье. Ветер будет сильным. Море волнуется."},
+  {cat:"sport",label:"🎾 Спорт",
+   he:"שחקנית טניס ישראלית עלתה לגמר. זה הגמר הראשון שלה בחייה. המשחק יהיה מחר בלילה.",
+   tr:"sach-ka-NIT TE-nis yis-re-e-LIT al-TA le-ga-MAR. ze ha-ga-MAR ha-ri-SHON she-LAH be-cha-YE-ha. ha-mis-CHAK yih-YE ma-CHAR ba-LAY-la.",
+   ru:"Израильская теннисистка вышла в финал. Первый финал в карьере. Матч завтра вечером."},
+  {cat:"culture",label:"🎵 Культура",
+   he:"אמן ישראלי ציייר ציור ענק על קיר בתל אביב. אלפים אנשים באו לראות אותו. הציור מסמל שלום.",
+   tr:"a-MAN yis-re-e-LI tsi-YER tsi-YUR a-NAK al KIR be-tel a-VIV. a-la-FIM a-na-SHIM ba-U lir-OT o-TO. ha-tsi-YUR me-sa-MEL sha-LOM.",
+   ru:"Художник нарисовал огромную картину на стене. Тысячи пришли посмотреть. Картина символизирует мир."},
+  {cat:"science",label:"🌱 Наука",
+   he:"מדענים ישראלים גידלו בשר במעבדה בלי פגיעה בבעלי חיים. המחיר כבר יורד. בעוד שנה זה יימכר בחנויות.",
+   tr:"mad-a-NIM yis-re-e-LIM gid-LU ba-SAR be-mav-la-DA be-LI pgi-A be-ba-a-LEI cha-YIM. ha-me-CHIR ke-VAR yo-RED. be-OD sha-NA ze yi-ma-CHER ba-cha-nu-YOT.",
+   ru:"Учёные вырастили мясо в лаборатории. Без вреда животным. Через год будет в магазинах."},
+  {cat:"politics",label:"🏗️ Политика",
+   he:"הממשלה אישרה תקציב חדש לחינוך. יהיו יותר מורים בבתי ספר בכל הארץ. זה חלק מהרפורמה בחינוך.",
+   tr:"ha-mem-sha-LA ish-RA tak-TSIV cha-DASH le-chi-NUCH. yih-YU yo-TER mo-RIM be-ba-TEI SE-fer be-chol ha-A-rets. ze CHE-lek me-ha-re-FOR-ma ba-chi-NUCH.",
+   ru:"Правительство утвердило бюджет на образование. Больше учителей в школах. Часть реформы образования."},
+],
+[// н2 д3 — Такси
+  {cat:"weather",label:"☀️ Погода",
+   he:"סוף השבוע יהיה יפה מאוד. שמש ולא ענן. טמפרטורה נעימה של עשרים ושש מעלות.",
+   tr:"sof ha-sha-VU-a yih-YE ya-FE me-OD. SHE-mesh ve-lo a-NAN. tem-pe-ra-TU-ra ne-I-ma shel es-RIM ve-SHESH ma-a-LOT.",
+   ru:"Выходные будут очень красивыми. Солнечно и безоблачно. Приятные двадцать шесть градусов."},
+  {cat:"sport",label:"🏋️ Спорт",
+   he:"ישראל תארח את אליפות העולם בהרמת משקולות. מאה וחמישים ספורטאים יבואו. האליפות תתקיים בחיפה.",
+   tr:"yis-ra-EL te-a-RE-ach et a-lu-FUT ha-o-LAM ba-ha-ra-MAT mish-ko-LOT. me-A ve-cha-mi-SHIM spor-ta-IM ya-VO-u. ha-a-lu-FUT tit-ka-YEM be-CHEI-fa.",
+   ru:"Израиль примет чемпионат мира по тяжёлой атлетике. Сто пятьдесят спортсменов. В Хайфе."},
+  {cat:"culture",label:"📺 Культура",
+   he:"סדרה ישראלית חדשה עלתה לנטפליקס. היא מספרת על חיים בצבא. כבר קיבלה ביקורות טובות.",
+   tr:"sid-RA yis-re-e-LIT cha-da-SHA al-TA le-net-FLIKS. hi me-sa-PE-ret al cha-YIM be-tsa-VA. ke-VAR ki-be-LA bi-ko-ROT to-VOT.",
+   ru:"Новый израильский сериал вышел на Netflix. О жизни в армии. Уже получил хорошие отзывы."},
+  {cat:"science",label:"🔭 Наука",
+   he:"טלסקופ ישראלי גילה כוכב חדש הדומה לארץ. הוא נמצא במרחק של ארבעים שנות אור. יש אפשרות לחיים שם.",
+   tr:"te-les-KOP yis-re-e-LI gi-LA ko-CHAV cha-DASH ha-do-ME la-A-rets. hu nim-TSA be-mer-CHAK shel ar-ba-IM sha-NOT or. yesh af-sha-RUT la-cha-YIM sham.",
+   ru:"Телескоп обнаружил звезду, похожую на Землю. В сорока световых годах. Возможна жизнь."},
+  {cat:"politics",label:"✈️ Политика",
+   he:"ישראל וסעודיה קיימו פגישה סודית. הם דיברו על נירמול היחסים. זה צעד היסטורי לאזור.",
+   tr:"yis-ra-EL ve-sa-u-di-YA ki-YE-mu pgi-SHA so-DIT. hem dib-RU al nir-MUL ha-ye-cha-SIM. ze tsa-AD his-to-RI la-e-ZOR.",
+   ru:"Израиль и Саудовская Аравия провели тайную встречу. Обсудили нормализацию. Исторический шаг."},
+],
+[// н2 д4 — Аптека
+  {cat:"weather",label:"❄️ Погода",
+   he:"בירושלים ירד שלג מחר לראשונה השנה. זה נדיר מאוד בחודש זה. העירייה מכינה את הכבישים.",
+   tr:"bi-ru-sha-LA-yim ye-RED SHE-leg ma-CHAR le-ri-sho-NA ha-sha-NA. ze na-DIR me-OD be-CHO-desh ze. ha-i-ri-YA me-chi-NA et ha-kvi-SHIM.",
+   ru:"Завтра в Иерусалиме снег — впервые в этом году. Редкость для этого месяца. Готовят дороги."},
+  {cat:"sport",label:"⚽ Спорт",
+   he:"נבחרת ישראל בכדורגל תשחק מחר נגד איטליה. זה משחק חשוב לאליפות. כל העם מחכה.",
+   tr:"niv-CHE-ret yis-ra-EL be-ka-du-RE-gel tis-CHAK ma-CHAR NE-ged i-TAL-ya. ze mis-CHAK cha-SHUV la-a-lu-FUT. kol ha-AM me-cha-KE.",
+   ru:"Сборная Израиля по футболу сыграет против Италии. Важный матч чемпионата. Вся страна ждёт."},
+  {cat:"culture",label:"🎶 Культура",
+   he:"ישראל תשתתף באירוויזיון השנה. השיר הצליח מאוד ברחבי העולם. הזמרת תצא לרומא לחזרות.",
+   tr:"yis-ra-EL tish-ta-TEF be-ei-ro-vi-ZYON ha-sha-NA. ha-SHIR hits-LI-ach me-OD be-ro-cha-VEI ha-o-LAM. ha-za-ME-ret te-TSE le-ro-MA la-cha-za-ROT.",
+   ru:"Израиль на Евровидении в этом году. Песня успешна. Певица едет в Рим на репетиции."},
+  {cat:"science",label:"💉 Наука",
+   he:"מדענים ישראלים פיתחו חיסון חדש נגד שפעת. הוא יעיל ב-95 אחוז. הוא יחולק בחינם לכל האזרחים.",
+   tr:"mad-a-NIM yis-re-e-LIM pi-te-CHU chi-SUN cha-DASH NE-ged sha-PA-at. hu ya-IL be-tish-IM ve-cha-MESH a-CHU-zim. hu ye-chu-LAK be-chi-NAM le-chol ha-ez-ra-CHIM.",
+   ru:"Учёные разработали новую вакцину от гриппа. Эффективность 95%. Будет бесплатной для всех граждан."},
+  {cat:"politics",label:"🌐 Политика",
+   he:"ישראל וירדן חתמו על הסכם מים חדש. ישראל תספק מים לירדן. זה ישפר את היחסים בין המדינות.",
+   tr:"yis-ra-EL ve-yar-DEN chat-MU al hes-KEM MA-yim cha-DASH. yis-ra-EL te-sa-PEK MA-yim le-yar-DEN. ze ye-sha-PER et ha-ye-cha-SIM bein ha-me-di-NOT.",
+   ru:"Израиль и Иордания подписали соглашение о воде. Израиль поставит воду Иордании. Улучшит отношения."},
+],
+[// н2 д5 — Комбо
+  {cat:"weather",label:"🌸 Погода",
+   he:"האביב הגיע לישראל. הפרחים פרחו בנגב. הטמפרטורה נעימה, עשרים ושלוש מעלות.",
+   tr:"ha-A-viv hi-GI-a le-yis-ra-EL. ha-pe-ra-CHIM par-CHU ba-NE-gev. ha-tem-pe-ra-TU-ra ne-I-ma, es-RIM ve-sha-LOSH ma-a-LOT.",
+   ru:"Весна пришла в Израиль. Цветут цветы в Негеве. Двадцать три приятных градуса."},
+  {cat:"sport",label:"🏀 Спорт",
+   he:"ישראל עלתה לגמר הגביע האירופי בכדורסל. המשחק יהיה מחר. העם כולו צופה בהתרגשות.",
+   tr:"yis-ra-EL al-TA le-ga-MAR ha-ga-VI-a ha-ei-ro-pe-I be-ka-dur-SAL. ha-mis-CHAK yih-YE ma-CHAR. ha-AM ku-LO tso-FE be-hit-rag-SHUT.",
+   ru:"Израиль в финале баскетбольного Кубка Европы. Матч завтра. Вся страна в ожидании."},
+  {cat:"culture",label:"🎭 Культура",
+   he:"תיאטרון הבימה מציג מחזה חדש השבוע. המחזה נכתב על ידי סופר ישראלי צעיר. הביקורות מצוינות.",
+   tr:"te-at-RON ha-BI-ma ma-TSIG ma-ha-ZE cha-DASH ha-sha-VU-a. ha-ma-ha-ZE nich-TAV al ye-DEI so-FER yis-re-e-LI tsa-IR. ha-bi-ko-ROT me-tsu-YA-not.",
+   ru:"Театр Хабима показывает новую пьесу. Написана молодым израильским автором. Отличные отзывы."},
+  {cat:"science",label:"🔬 Наука",
+   he:"אוניברסיטת תל אביב פיתחה שיטה חדשה לניתוח גנטי. השיטה מהירה פי עשר. זה ישנה את הרפואה.",
+   tr:"u-ni-ver-si-TAT tel a-VIV pi-te-CHA shi-TA cha-da-SHA le-ni-TU-ach ge-ne-TI. ha-shi-TA ma-hi-RA pi E-ser. ze ye-sha-NE et ha-re-fu-A.",
+   ru:"Университет Тель-Авива разработал метод генетического анализа. В десять раз быстрее. Изменит медицину."},
+  {cat:"politics",label:"🕊️ Политика",
+   he:"ישראל תארח ועידה בינלאומית לשלום. נציגים מחמישים מדינות יגיעו. הוועידה תתקיים בתל אביב.",
+   tr:"yis-ra-EL te-a-RE-ach va-a-DA bein-le-u-MIT le-sha-LOM. na-tsi-GIM me-cha-mi-SHIM me-di-NOT ya-GI-u. ha-va-a-DA tit-ka-YEM be-tel a-VIV.",
+   ru:"Израиль примет международную мирную конференцию. Представители пятидесяти стран. В Тель-Авиве."},
+],
+],// конец недели 2
+[// ═══ НЕДЕЛЯ 3 ═══
+[// н3 д1 — Рынок
+  {cat:"weather",label:"☀️ Погода",
+   he:"יום יפה לביקור בשוק הכרמל. הטמפרטורה נעימה של עשרים ושבע מעלות. לא יהיה גשם.",
+   tr:"yom ya-FE le-bi-KUR be-SHUK ha-KAR-mel. ha-tem-pe-ra-TU-ra ne-I-ma shel es-RIM ve-SHE-va ma-a-LOT. lo yih-YE GE-shem.",
+   ru:"Отличный день для похода на рынок Кармель. Двадцать семь приятных градусов. Дождя не будет."},
+  {cat:"sport",label:"⚽ Спорт",
+   he:"מכבי חיפה ניצחה אמש בדרבי. המשחק היה מרגש מאוד. עשרת אלפים איש צפו במשחק.",
+   tr:"ma-ka-BI CHEI-fa nits-CHA E-mesh be-DER-bi. ha-mis-CHAK ha-YA me-ra-GESH me-OD. a-SE-ret a-la-FIM ish tsa-FU ba-mis-CHAK.",
+   ru:"«Маккаби Хайфа» выиграли вчера дерби. Очень захватывающая игра. Десять тысяч зрителей."},
+  {cat:"culture",label:"🛒 Культура",
+   he:"שוק הכרמל בתל אביב חגג מאה שנה. הייתה מסיבה גדולה בשוק. אלפי מבקרים הגיעו.",
+   tr:"SHUK ha-KAR-mel be-tel a-VIV cha-GAG me-A sha-NA. hay-TA me-si-BA ge-do-LA ba-SHUK. al-FEI mev-ka-RIM hi-GI-u.",
+   ru:"Рынок Кармель отметил сто лет. В рынке была большая вечеринка. Тысячи посетителей."},
+  {cat:"science",label:"🌾 Наука",
+   he:"מדענים ישראלים פיתחו חיטה עמידה לבצורת. זה יעזור לחקלאים בתנאי מזג אוויר קיצוני. הזרעים יחולקו בחינם.",
+   tr:"mad-a-NIM yis-re-e-LIM pi-te-CHU chi-TA a-mi-DA la-ba-TSOret. ze ya-a-ZOR le-chak-la-IM be-tna-EI me-ZEG a-VIR ki-tso-NI. ha-ze-ra-IM ye-chu-le-KU be-chi-NAM.",
+   ru:"Учёные создали засухоустойчивую пшеницу. Поможет фермерам в экстремальных условиях. Семена бесплатно."},
+  {cat:"politics",label:"🏛️ Политика",
+   he:"עירייה תל אביב פתחה פרויקט חדש לשיפור המרכז. ייבנו פארקים חדשים ומסלולי אופניים. הפרויקט יעלה מיליארד שקל.",
+   tr:"i-ri-YA tel a-VIV pa-TA-cha pro-EKT cha-DASH le-shi-PUR ha-mer-KAZ. yi-ba-NU par-KIM cha-da-SHIM u-mas-lu-LEI o-fa-NA-yim. ha-pro-EKT ya-A-le mil-YARD SHE-kel.",
+   ru:"Мэрия Тель-Авива открыла проект улучшения центра. Новые парки и велодорожки. Стоимость — миллиард шекелей."},
+],
+[// н3 д2 — Поезд
+  {cat:"weather",label:"🌧️ Погода",
+   he:"מחר יהיה גשם בכל הארץ. רכבות עלולות להתעכב. מומלץ לבדוק לוח זמנים.",
+   tr:"ma-CHAR yih-YE GE-shem be-chol ha-A-rets. ra-ka-VOT a-lu-LOT le-hit-a-KEV. mu-MLAS liv-DOK LU-ach zma-NIM.",
+   ru:"Завтра дождь по всей стране. Возможны задержки поездов. Проверяйте расписание."},
+  {cat:"sport",label:"🚆 Спорт",
+   he:"ספורטאי ישראלי ריצה מרתון בארבע שעות. זה שיא חדש לישראל. הוא אומן בתל אביב.",
+   tr:"spor-ta-I yis-re-e-LI ri-TSA mar-a-TON be-ar-BA sha-OT. ze shi-A cha-DASH le-yis-ra-EL. hu u-MAN be-tel a-VIV.",
+   ru:"Израильский спортсмен пробежал марафон за четыре часа. Новый рекорд Израиля. Тренировался в Тель-Авиве."},
+  {cat:"culture",label:"🚆 Культура",
+   he:"רכבת ישראל חנכה קו חדש בין תל אביב לירושלים. הנסיעה תארך רק שמונה עשר דקות. זה שיא מהירות.",
+   tr:"ra-KE-vet yis-ra-EL cha-ne-CHA kav cha-DASH bein tel a-VIV li-ru-sha-LA-yim. ha-ne-si-A te-a-RECH rak shmo-NE es-RE da-KOT. ze shi-A me-hi-RUT.",
+   ru:"Железная дорога открыла новую линию Тель-Авив — Иерусалим. Поездка займёт восемнадцать минут. Рекорд скорости."},
+  {cat:"science",label:"⚡ Наука",
+   he:"ישראל בנתה את הרכבת המהירה הראשונה שלה. היא תנסע בשמונים קילומטר לשעה. זה ישנה את הנסיעות.",
+   tr:"yis-ra-EL ban-TA et ha-ra-KE-vet ha-me-hi-RA ha-ri-sho-NA she-LAH. hi ten-SA be-shmo-NIM ki-lo-ME-ter le-sha-A. ze ye-sha-NE et ha-ne-si-OT.",
+   ru:"Израиль построил первый скоростной поезд. Скорость восемьдесят километров в час. Изменит транспорт."},
+  {cat:"politics",label:"🌍 Политика",
+   he:"שר התחבורה הכריז על תוכנית חדשה לפיתוח הרכבת. תיבנה קו חדש לאילת. הפרויקט יושלם בעשר שנים.",
+   tr:"sar ha-tach-bu-RA hich-RIZ al toch-NIT cha-da-SHA le-fi-TU-ach ha-ra-KE-vet. ti-ba-NE kav cha-DASH le-ei-LAT. ha-pro-EKT yu-sha-LAM be-E-ser sha-NIM.",
+   ru:"Министр транспорта объявил план развития ж/д. Новая линия до Эйлата. Завершение через десять лет."},
+],
+[// н3 д3 — Не понимаю
+  {cat:"weather",label:"🌤️ Погода",
+   he:"היום מעונן חלקית בתל אביב. הטמפרטורה עשרים וחמש מעלות. ערב נעים.",
+   tr:"ha-YOM me-u-NAN chal-KIT be-tel a-VIV. ha-tem-pe-ra-TU-ra es-RIM ve-cha-MESH ma-a-LOT. E-rev na-IM.",
+   ru:"Сегодня переменная облачность в Тель-Авиве. Двадцать пять градусов. Приятный вечер."},
+  {cat:"sport",label:"🏊 Спорт",
+   he:"שחיינית ישראלית שברה שיא עולמי בבריכה. הקהל קם על רגליו ומחא כפיים. זו הצלחה גדולה לישראל.",
+   tr:"scha-YA-nit yis-re-e-LIT shav-RA shi-A o-la-MI be-brei-CHA. ha-ka-HAL kam al rag-LAV u-ma-CHA ka-PA-yim. zo hats-la-CHA ge-do-LA le-yis-ra-EL.",
+   ru:"Израильская пловчиха побила мировой рекорд. Зрители встали и аплодировали. Большой успех для Израиля."},
+  {cat:"culture",label:"🗣️ Культура",
+   he:"קורס עברית חינמי נפתח באינטרנט. כבר נרשמו עשרת אלפים סטודנטים. הקורס מלמד עברית בסיסית.",
+   tr:"KUR-us iv-RIT chi-na-MI nif-TACH ba-in-TER-net. ke-VAR nir-she-MU a-SE-ret a-la-FIM stu-DEN-tim. ha-KUR-us me-la-MED iv-RIT be-si-SIT.",
+   ru:"Бесплатный курс иврита открылся в интернете. Уже зарегистрировались десять тысяч студентов. Курс обучает базовому ивриту."},
+  {cat:"science",label:"🔬 Наука",
+   he:"מדענים ישראלים פיתחו תרגום אוטומטי לעברית. המחשב מבין ומתרגם כמו בן אדם. זה יסייע לתיירים.",
+   tr:"mad-a-NIM yis-re-e-LIM pi-te-CHU tar-GUM o-to-ma-TI le-iv-RIT. ha-mach-SHEV me-VIN u-me-tar-GEM ke-mo ben a-DAM. ze ye-sa-YEA le-ta-ya-RIM.",
+   ru:"Учёные создали автоматический переводчик на иврит. Компьютер понимает как человек. Поможет туристам."},
+  {cat:"politics",label:"🗳️ Политика",
+   he:"שר החינוך הכריז על תוכנית לימוד שפות חדשה. כל ילד ילמד שלוש שפות. הבדיקות יתחילו בשנה הבאה.",
+   tr:"sar ha-chi-NUCH hich-RIZ al toch-NIT li-MUD sha-FOT cha-da-SHA. kol YE-led yi-LAM-ed sha-LOSH sha-FOT. ha-bdi-KOT yat-CHI-lu ba-sha-NA ha-ba-A.",
+   ru:"Министр образования объявил план изучения языков. Каждый ребёнок — три языка. Начнётся в следующем году."},
+],
+[// н3 д4 — Доставка
+  {cat:"weather",label:"🌩️ Погода",
+   he:"ערב גשום צפוי היום בתל אביב. הזמינו אוכל ממשלוח לבית. טמפרטורה קרירה של שבע עשרה מעלות.",
+   tr:"E-rev ga-SHUM tsa-FUI ha-YOM be-tel a-VIV. haz-MI-nu O-chel mi-mish-LO-ach la-BA-yit. tem-pe-ra-TU-ra ka-RI-ra shel shva E-sre ma-a-LOT.",
+   ru:"Дождливый вечер ожидается в Тель-Авиве. Закажите еду с доставкой. Прохладные семнадцать градусов."},
+  {cat:"sport",label:"🏃 Спорт",
+   he:"מרוץ ירושלים יתקיים ביום שישי. חמשת אלפים רצים ישתתפו. הנתיב סגור לתנועה.",
+   tr:"me-ROTS ye-ru-sha-LA-yim yit-ka-YEM be-yom shi-SHI. cha-ME-shet a-la-FIM ra-TSIM yish-ta-te-FU. ha-na-TIV sa-GUR la-tnu-A.",
+   ru:"Иерусалимский марафон в пятницу. Пять тысяч бегунов. Маршрут закрыт для транспорта."},
+  {cat:"culture",label:"🍕 Культура",
+   he:"מסעדה ישראלית חדשה נפתחה בתל אביב. הבשלן מפורסם בעולם. כבר יש רשימת המתנה לחודשיים.",
+   tr:"mis-a-DA yis-re-e-LIT cha-da-SHA nif-te-CHA be-tel a-VIV. ha-bash-LAN me-fur-SAM ba-o-LAM. ke-VAR yesh rish-MAT ha-mta-NA le-chod-SHA-yim.",
+   ru:"Новый израильский ресторан открылся в Тель-Авиве. Шеф — мировая знаменитость. Уже очередь на два месяца."},
+  {cat:"science",label:"🚁 Наука",
+   he:"חברת משלוחים ישראלית מתחילה לספק בדרונים. משלוח עד שלושים דקות. זה ישנה את שוק המשלוחים.",
+   tr:"chev-RAT mish-lo-CHIM yis-re-e-LIT mat-CHI-la le-sa-PEK be-dro-NIM. mish-LO-ach ad shlo-SHIM da-KOT. ze ye-sha-NE et SHUK ha-mish-lo-CHIM.",
+   ru:"Израильская компания начинает доставку дронами. Доставка за тридцать минут. Изменит рынок доставки."},
+  {cat:"politics",label:"🌐 Политика",
+   he:"שר הכלכלה הכריז על הטבות מס לעסקים קטנים. זה יסייע לעסקים להתאושש. ההטבות יתחילו בשנה הבאה.",
+   tr:"sar ha-kal-ka-LA hich-RIZ al hav-ta-NOT mas le-a-sa-KIM ke-ta-NIM. ze ye-sa-YEA la-a-sa-KIM le-hit-a-SHESH. ha-hav-ta-NOT yat-CHI-lu ba-sha-NA ha-ba-A.",
+   ru:"Министр экономики объявил налоговые льготы для малого бизнеса. Поможет восстановиться. Начнётся в следующем году."},
+],
+[// н3 д5 — Комбо
+  {cat:"weather",label:"🌈 Погода",
+   he:"סוף שבוע מושלם לטיול. שמש מלאה וטמפרטורה נעימה. לא יהיה גשם עד יום שלישי.",
+   tr:"sof sha-VU-a mu-sha-LAM le-ti-YUL. SHE-mesh me-le-A ve-tem-pe-ra-TU-ra ne-I-ma. lo yih-YE GE-shem ad yom shli-SHI.",
+   ru:"Идеальные выходные для прогулки. Полное солнце и приятная температура. Без дождей до вторника."},
+  {cat:"sport",label:"🚴 Спорт",
+   he:"מרוץ האופניים לאורך חוף הים מתחיל מחר. מאה רוכבים ישתתפו. הנתיב לאורך חוף הים.",
+   tr:"me-ROTS ha-o-fa-NA-yim le-o-RECH chof ha-YAM mat-CHIL ma-CHAR. me-A ro-che-VIM yish-ta-te-FU. ha-na-TIV le-o-RECH chof ha-YAM.",
+   ru:"Велогонка вдоль побережья начнётся завтра. Сто велосипедистов. Маршрут вдоль моря."},
+  {cat:"culture",label:"🎭 Культура",
+   he:"תיאטרון ישראלי יציג מחזה ברוסית הערב. הכרטיסים זולים. המחזה עוסק ביחסי ישראל-רוסיה.",
+   tr:"te-at-RON yis-re-e-LI ya-TSIG ma-ha-ZE be-ru-SIT ha-E-rev. ha-kar-ti-SIM zo-LIM. ha-ma-ha-ZE o-SER be-ya-cha-SEI yis-ra-EL ru-SYA.",
+   ru:"Израильский театр покажет пьесу на русском языке вечером. Билеты дешёвые. Пьеса об отношениях Израиля и России."},
+  {cat:"science",label:"🔬 Наука",
+   he:"אוניברסיטת חיפה פרסמה מחקר חדש על השפעת הים התיכון על הבריאות. מתן בים נמצא כבריא מאוד. זה מאשר את הדיאטה הים תיכונית.",
+   tr:"u-ni-ver-si-TAT CHEI-fa pir-se-MA mech-KAR cha-DASH al hash-pa-AT ha-YAM ha-ti-KON al ha-bri-UT. mi-tan ba-YAM nim-TSA ke-va-RI me-OD. ze me-a-SHER et ha-di-E-ta ha-YAM ti-ko-NIT.",
+   ru:"Университет Хайфы опубликовал исследование о влиянии Средиземного моря на здоровье. Купание полезно. Подтверждает средиземноморскую диету."},
+  {cat:"politics",label:"🏛️ Политика",
+   he:"ועדת הכנסת אישרה חוק חדש לשמירת הסביבה. יאסרו שקיות פלסטיק. החוק ייכנס לתוקף בשנה הבאה.",
+   tr:"va-a-DAT ha-kne-SET i-she-RA CHOK cha-DASH li-shmi-RAT ha-svi-VA. ye-a-se-RU sa-ki-YOT plas-TIK. ha-CHOK yi-ka-NES le-TO-kef ba-sha-NA ha-ba-A.",
+   ru:"Комитет кнессета одобрил закон об охране природы. Запрет на пластиковые пакеты. Закон вступит в силу в следующем году."},
+],
+],// конец недели 3
+[// ═══ НЕДЕЛЯ 4 ═══
+[// н4 д1 — Деньги
+  {cat:"weather",label:"☀️ Погода",
+   he:"היום יפה לקניות בעיר. שמש ולא חם מדי. טמפרטורה נעימה של עשרים ושש מעלות.",
+   tr:"ha-YOM ya-FE lik-ni-YOT ba-IR. SHE-mesh ve-lo CHAM mi-DAI. tem-pe-ra-TU-ra ne-I-ma shel es-RIM ve-SHESH ma-a-LOT.",
+   ru:"Сегодня отлично для шопинга. Солнечно и не слишком жарко. Двадцать шесть приятных градусов."},
+  {cat:"sport",label:"🏆 Спорт",
+   he:"פועל תל אביב ניצחה בגביע. השחקן הטוב ביותר קיבל פרס כסף. הקהל חגג עד אחרי חצות.",
+   tr:"po-EL tel a-VIV nits-CHA ba-ga-VI-a. ha-sach-KAN ha-TOV be-yo-TER ki-BEL pe-RAS KE-sef. ha-ka-HAL cha-GAG ad a-cha-REI cha-TSOT.",
+   ru:"«Апоэль Тель-Авив» выиграл кубок. Лучший игрок получил денежный приз. Болельщики праздновали до полуночи."},
+  {cat:"culture",label:"🏦 Культура",
+   he:"הבנק הלאומי ישראל ציין שמונים שנה. הייתה תערוכה מיוחדת על היסטוריה כלכלית. הכניסה חינם לציבור.",
+   tr:"ha-bank ha-le-u-MI yis-ra-EL tsi-YEN shmo-NIM sha-NA. hay-TA ta-a-ru-CHA mi-yu-CHE-det al his-to-RYA kal-ka-LIT. ha-kni-SA chi-NAM la-tsi-BUR.",
+   ru:"Национальный банк Израиля отметил восемьдесят лет. Специальная выставка об экономической истории. Вход свободный."},
+  {cat:"science",label:"💳 Наука",
+   he:"חברת פינטק ישראלית פיתחה מערכת תשלום חדשה. ניתן לשלם עם הטלפון בכל מקום. זה מהיר ובטוח.",
+   tr:"chev-RAT fin-TEK yis-re-e-LIT pi-te-CHA ma-a-RE-chet tash-LUM cha-da-SHA. ni-TAN le-sha-LEM im ha-te-LE-fon be-chol ma-KOM. ze ma-HIR u-va-TU-ach.",
+   ru:"Израильская финтех-компания создала новую платёжную систему. Платить телефоном везде. Быстро и безопасно."},
+  {cat:"politics",label:"🌐 Политика",
+   he:"בנק ישראל הוריד את הריבית. זה יועיל לבעלי משכנתאות. הצעד ישפר את המצב הכלכלי.",
+   tr:"bank yis-ra-EL ho-RID et ha-ri-BIT. ze yo-IL le-ba-a-LEI mash-kan-ta-OT. ha-tsa-AD ye-sha-PER et ha-ma-TSAV ha-kal-ka-LI.",
+   ru:"Банк Израиля снизил процентную ставку. Это поможет ипотечным заёмщикам. Шаг улучшит экономическое положение."},
+],
+[// н4 д2 — Одежда
+  {cat:"weather",label:"🌤️ Погода",
+   he:"היום כדאי ללבוש בגדים קלים. הטמפרטורה שלושים מעלות. אחר הצהריים יהיה חם יותר.",
+   tr:"ha-YOM kda-I lil-BOSH bga-DIM ka-LIM. ha-tem-pe-ra-TU-ra shlo-SHIM ma-a-LOT. a-char ha-tso-ho-RA-yim yih-YE CHAM yo-TER.",
+   ru:"Сегодня стоит надеть лёгкую одежду. Тридцать градусов. После полудня будет жарче."},
+  {cat:"sport",label:"👕 Спорт",
+   he:"נבחרת ישראל הציגה מדים חדשים לעונה הבאה. הצבעים כחול ולבן. האוהדים מאוד שמחים.",
+   tr:"niv-CHE-ret yis-ra-EL hit-sI-ga mi-DIM cha-da-SHIM la-o-NA ha-ba-A. ha-tse-va-IM ka-CHOL ve-la-VAN. ha-oh-da-NIM me-OD sme-CHIM.",
+   ru:"Сборная Израиля представила новую форму на следующий сезон. Цвета — синий и белый. Болельщики в восторге."},
+  {cat:"culture",label:"👗 Культура",
+   he:"שבוע האופנה הישראלי נפתח בתל אביב. מעצבים מכל העולם הגיעו. ישראל בכרכרה הופכת למרכז אופנה.",
+   tr:"shvu-A ha-o-fa-NA ha-yis-re-e-LI nif-TACH be-tel a-VIV. me-a-tse-VIM mi-kol ha-o-LAM hi-GI-u. yis-ra-EL le-a-at ho-CHET le-mer-KAZ o-fa-NA.",
+   ru:"Израильская неделя моды открылась в Тель-Авиве. Дизайнеры со всего мира. Израиль становится модным центром."},
+  {cat:"science",label:"🧵 Наука",
+   he:"חברת טקסטיל ישראלית פיתחה בד חדש שסופג זיעה. הבד מיוצר מחומרים טבעיים. זה מהפכה לבגדי ספורט.",
+   tr:"chev-RAT teks-TIL yis-re-e-LIT pi-te-CHA BAD cha-DASH she-so-VEG ze-A. ha-BAD me-yu-tsar me-cho-mer TAV-i-YIM. ze mah-pe-CHA li-vgdei sport.",
+   ru:"Компания создала ткань, поглощающую пот. Из натуральных материалов. Революция для спортивной одежды."},
+  {cat:"politics",label:"🏗️ Политика",
+   he:"עיריית תל אביב בנתה מרכז קניות חדש בדרום העיר. יש שם חמש מאות חנויות. זה ייצור אלפי מקומות עבודה.",
+   tr:"i-ri-YAT tel a-VIV ban-TA mer-KAZ kni-YOT cha-DASH be-da-ROM ha-IR. yesh sham cha-MESH me-OT cha-nu-YOT. ze yi-tsar a-la-FEI me-ko-MOT a-vo-DA.",
+   ru:"Мэрия Тель-Авива построила новый торговый центр на юге города. Пятьсот магазинов. Создаст тысячи рабочих мест."},
+],
+[// н4 д3 — Здоровье
+  {cat:"weather",label:"☀️ Погода",
+   he:"היום חם ולח בתל אביב. אנשים עם בעיות נשימה צריכים להיזהר. מומלץ לשתות הרבה מים.",
+   tr:"ha-YOM CHAM ve-la-ACH be-tel a-VIV. a-na-SHIM im be-a-YOT ne-shi-MA tsri-CHIM le-hi-za-HER. mu-MLAS lish-TOT har-BE MA-yim.",
+   ru:"Сегодня жарко и влажно. Людям с проблемами дыхания нужно быть осторожными. Рекомендуется пить много воды."},
+  {cat:"sport",label:"🏥 Спорт",
+   he:"ספורטאי ישראלי חזר לאימונים אחרי פציעה. הוא נעדר שלושה חודשים. הקהל שמח לראות אותו.",
+   tr:"spor-ta-I yis-re-e-LI cha-ZAR le-i-mu-NIM a-cha-REI pgi-A. hu ne-E-dar shlo-SHA cha-da-SHIM. ha-ka-HAL sa-ME-ach lir-OT o-TO.",
+   ru:"Израильский спортсмен вернулся к тренировкам после травмы. Отсутствовал три месяца. Болельщики рады его видеть."},
+  {cat:"culture",label:"💊 Культура",
+   he:"בית חולים חדש נפתח בתל אביב. יש בו ארבע מאות מיטות. הוא מצויד בציוד הרפואי המתקדם ביותר.",
+   tr:"beit cho-LIM cha-DASH nif-TACH be-tel a-VIV. yesh bo ar-BA me-OT mi-TOT. hu me-tsu-YAD be-tsi-YUD ha-re-fu-I ha-mit-ka-DEM be-yo-TER.",
+   ru:"Новая больница открылась в Тель-Авиве. Четыреста коек. Оснащена самым передовым оборудованием."},
+  {cat:"science",label:"🧬 Наука",
+   he:"מדענים ישראלים פיתחו תרופה חדשה לסכרת. היא מחליפה זריקות יומיות. ניתן לקחת אותה פעם בשבוע.",
+   tr:"mad-a-NIM yis-re-e-LIM pi-te-CHU tru-FA cha-da-SHA le-suk-KE-ret. hi mach-li-FA ze-ri-KOT yo-mi-YOT. ni-TAN la-KA-chat o-TAH pa-AM be-sha-VU-a.",
+   ru:"Учёные создали новое лекарство от диабета. Заменяет ежедневные инъекции. Принимается раз в неделю."},
+  {cat:"politics",label:"🏥 Политика",
+   he:"שר הבריאות הכריז על תוכנית חדשה לבריאות הציבור. כל אזרח יקבל בדיקה שנתית חינם. זה ישפר את בריאות האוכלוסייה.",
+   tr:"sar ha-bri-UT hich-RIZ al toch-NIT cha-da-SHA li-vri-UT ha-tsi-BUR. kol ez-RACH ye-ka-BEL bdi-KA shna-TIT chi-NAM. ze ye-sha-PER et bri-UT ha-o-chu-lo-SI-ya.",
+   ru:"Министр здравоохранения объявил план для здоровья нации. Каждый гражданин получит бесплатный ежегодный осмотр. Улучшит здоровье населения."},
+],
+[// н4 д4 — Знакомство
+  {cat:"weather",label:"🌤️ Погода",
+   he:"ערב נעים לצאת לבר עם חברים. טמפרטורה של עשרים ושתיים מעלות. לא יהיה גשם.",
+   tr:"E-rev na-IM la-TSET le-BAR im chave-RIM. tem-pe-ra-TU-ra shel es-RIM u-shta-YIM ma-a-LOT. lo yih-YE GE-shem.",
+   ru:"Приятный вечер, чтобы выйти с друзьями. Двадцать два градуса. Без дождей."},
+  {cat:"sport",label:"🤝 Спорт",
+   he:"קבוצות ספורט ישראליות ואירופאיות תחרו יחד בתל אביב. השחקנים חגגו יחד אחרי המשחק. יצאו ידידויות חדשות.",
+   tr:"kvu-TSOT sport yis-re-e-li-YOT ve-ei-ro-pe-i-YOT ta-cha-RU ya-CHAD be-tel a-VIV. ha-sach-ka-NIM cha-ga-GU ya-CHAD a-cha-REI ha-mis-CHAK. yats-EU ye-di-du-YOT cha-da-SHOT.",
+   ru:"Израильские и европейские команды соревновались в Тель-Авиве. Игроки праздновали вместе. Завязались новые дружбы."},
+  {cat:"culture",label:"🌍 Культура",
+   he:"כנס בינלאומי לדיאלוג בין תרבויות התקיים בירושלים. נציגים מחמישים מדינות הגיעו. שיחות פתוחות ומכבדות.",
+   tr:"ke-NES bein-le-u-MI le-di-A-log bein tar-bu-YOT hit-ka-YEM bi-ru-sha-LA-yim. na-tsi-GIM me-cha-mi-SHIM me-di-NOT hi-GI-u. si-CHOT ptu-CHOT u-me-cha-be-DOT.",
+   ru:"Международная конференция по межкультурному диалогу прошла в Иерусалиме. Представители пятидесяти стран. Открытые и уважительные беседы."},
+  {cat:"science",label:"🧠 Наука",
+   he:"מדענים ישראלים חקרו את השפעת העלייה לישראל על הבריאות הנפשית. העולים מדווחים על תחושת שייכות. זה תורם לחוסן נפשי.",
+   tr:"mad-a-NIM yis-re-e-LIM chak-RU et hash-pa-AT ha-a-li-YA le-yis-ra-EL al ha-bri-UT ha-naf-SHIT. ha-o-lim me-da-ve-CHIM al tchu-SHAt she-yi-CHUT. ze to-REM le-cho-SEN naf-SHI.",
+   ru:"Учёные исследовали влияние репатриации на психическое здоровье. Репатрианты сообщают о чувстве принадлежности. Это способствует психической устойчивости."},
+  {cat:"politics",label:"🌐 Политика",
+   he:"הסוכנות היהודית הכריזה על תוכנית חדשה לקידום עלייה מרוסיה. יוצעו הטבות מיוחדות. כבר נרשמו אלפי משפחות.",
+   tr:"ha-so-chnut ha-ye-hu-DIT hich-ri-ZA al toch-NIT cha-da-SHA le-ki-DUM ha-a-li-YA me-rus-YA. yu-tsa-U hav-ta-NOT mi-yu-cha-DOT. ke-VAR nir-she-MU al-FEI mish-pa-CHOT.",
+   ru:"Еврейское агентство объявило план содействия репатриации из России. Специальные льготы. Уже зарегистрировались тысячи семей."},
+],
+[// н4 д5 — Комбо
+  {cat:"weather",label:"🌞 Погода",
+   he:"שבוע מצוין לקניות, לאוכל ולפגישות. מזג אוויר יפה כל השבוע. טמפרטורה בין עשרים לעשרים ושמונה.",
+   tr:"sha-VU-a me-tsu-YAN lik-ni-YOT, le-O-chel u-li-pgi-SHOT. ME-zeg a-VIR ya-FE kol ha-sha-VU-a. tem-pe-ra-TU-ra bein es-RIM le-es-RIM u-shmo-NE.",
+   ru:"Отличная неделя для покупок, еды и встреч. Хорошая погода всю неделю. Двадцать — двадцать восемь градусов."},
+  {cat:"sport",label:"🏆 Спорт",
+   he:"מכבי תל אביב זכתה בגביע האירולייג. אלפי אוהדים חגגו ברחובות. ראש העיר הכריז על יום חגיגי.",
+   tr:"ma-ka-BI tel a-VIV zach-TA be-ga-VI-a ha-Eu-ro-LIG. al-FEI oh-da-NIM cha-ga-GU bi-rcho-VOT. rosh ha-IR hich-RIZ al yom cha-gi-GI.",
+   ru:"«Маккаби Тель-Авив» выиграли Евролигу. Тысячи болельщиков праздновали на улицах. Мэр объявил праздничный день."},
+  {cat:"culture",label:"🎭 Культура",
+   he:"פסטיבל תרבות של עולים חדשים נפתח בתל אביב. מוזיקה, ריקוד ואוכל מארצות המוצא. כניסה חופשית.",
+   tr:"pes-ti-VAL tar-BUT shel o-lim cha-da-SHIM nif-TACH be-tel a-VIV. mu-zi-KA, ri-KUD ve-O-chel me-ar-TSOT ha-mo-TSA. kni-SA chof-SHIT.",
+   ru:"Фестиваль культуры новых репатриантов открылся в Тель-Авиве. Музыка, танцы и еда из стран происхождения. Вход свободный."},
+  {cat:"science",label:"💊 Наука",
+   he:"חברת פארמה ישראלית פיתחה תרופה חדשה לאלרגיה. היא פועלת תוך שלושים דקות. הרופאים ממליצים עליה.",
+   tr:"chev-RAT FAR-ma yis-re-e-LIT pi-te-CHA tru-FA cha-da-SHA le-a-ler-GYA. hi po-E-let toch shlo-SHIM da-KOT. ha-rof-IM mam-li-TSIM a-LE-ha.",
+   ru:"Израильская фармкомпания создала новый препарат от аллергии. Действует за тридцать минут. Врачи рекомендуют."},
+  {cat:"politics",label:"🕊️ Политика",
+   he:"ישראל ומצרים חיזקו את שיתוף הפעולה הכלכלי. ייבנה צינור גז חדש. שתי המדינות ירוויחו.",
+   tr:"yis-ra-EL u-mits-RA-yim chiz-KU et shi-TUF ha-pe-u-LA ha-kal-ka-LI. yi-ba-NE tsi-NOR gaz cha-DASH. shnei ha-me-di-NOT yar-vi-CHU.",
+   ru:"Израиль и Египет укрепили экономическое сотрудничество. Будет построен новый газопровод. Обе страны выиграют."},
+],
+],// конец недели 4
+[// ═══ НЕДЕЛЯ 5 ═══
+[// н5 д1 — Потерялся
+  {cat:"weather",label:"🗺️ Погода",
+   he:"היום ערפל בעיר בוקר. אחר הצהריים יתפזר. ניווט ב-GPS עשוי להיות קשה בבוקר.",
+   tr:"ha-YOM a-ra-FEL ba-IR ba-BO-ker. a-char ha-tso-ho-RA-yim yit-pa-ZER. ni-VUT be-GPS a-SUI li-HYot ka-SHE ba-BO-ker.",
+   ru:"Утром туман в городе. После полудня рассеется. GPS может работать хуже утром."},
+  {cat:"sport",label:"🏃 Спорт",
+   he:"מרוץ ירושלים הגדול יתקיים ביום שישי. כביש המלך דוד ייסגר. המשתתפים יגיעו ממדינות רבות.",
+   tr:"me-ROTS ye-ru-sha-LA-yim ha-ga-DOL yit-ka-YEM be-yom shi-SHI. kvi-SH ha-me-LECH da-VID yi-sa-GER. ha-mish-ta-te-FIM ya-GI-u mi-me-di-NOT ra-BOT.",
+   ru:"Большой Иерусалимский марафон в пятницу. Улица Царя Давида будет закрыта. Участники из многих стран."},
+  {cat:"culture",label:"🕌 Культура",
+   he:"ירושלים העתיקה מתקנת את הרחובות בעיר העתיקה. חלק מהמסלולים יהיו סגורים. עלולות להיות הפניות.",
+   tr:"ye-ru-sha-LA-yim ha-a-ti-KA me-ta-KE-net et ha-rcho-VOT be-IR ha-a-ti-KA. CHE-lek me-ha-mas-lu-LIM yih-YU sgu-RIM. a-lu-LOT li-HYot haf-na-YOT.",
+   ru:"В Старом городе Иерусалима ремонтируют улицы. Часть маршрутов будет закрыта. Возможны объезды."},
+  {cat:"science",label:"📍 Наука",
+   he:"חברת ניווט ישראלית פיתחה מערכת GPS מדויקת יותר. דיוק של שלושים סנטימטר. זה ישפר ניווט בערים.",
+   tr:"chev-RAT ni-VUT yis-re-e-LIT pi-te-CHA ma-a-RE-chet GPS me-du-YE-ket yo-TER. di-YUK shel shlo-SHIM san-ti-ME-ter. ze ye-sha-PER ni-VUT be-a-RIM.",
+   ru:"Израильская компания создала более точную GPS-систему. Точность тридцать сантиметров. Улучшит навигацию в городах."},
+  {cat:"politics",label:"🏛️ Политика",
+   he:"עיריית ירושלים פתחה מרכז מידע לתיירים ברובע הנוצרי. המרכז פתוח שבעה ימים בשבוע. הסיוע ניתן בשש שפות.",
+   tr:"i-ri-YAT ye-ru-sha-LA-yim pa-TA-cha mer-KAZ me-da-IM le-ta-ya-RIM be-ro-VA ha-no-tse-RI. ha-mer-KAZ pa-TU-ach shiv-A ya-MIM be-sha-VU-a. ha-si-YU-a ni-TAN be-SHESH sha-FOT.",
+   ru:"Мэрия Иерусалима открыла информационный центр для туристов. Работает семь дней в неделю. Помощь на шести языках."},
+],
+[// н5 д2 — Экстренные
+  {cat:"weather",label:"⚡ Погода",
+   he:"סופת ברקים ורעמים צפויה הלילה. מומלץ להישאר בתוך הבית. אל תתקרבו לעצים גדולים.",
+   tr:"su-FAT bra-KIM ve-ra-a-MIM tsa-fu-YA ha-LAY-la. mu-MLAS le-hi-sha-ER be-TOCH ha-BA-yit. al tit-ka-re-VU la-a-TSIM ge-do-LIM.",
+   ru:"Ожидается гроза с молниями. Рекомендуется оставаться дома. Не приближайтесь к большим деревьям."},
+  {cat:"sport",label:"🚑 Спорт",
+   he:"ספורטאי נפצע במהלך משחק אמש. הוא פונה לבית חולים. הרופאים אומרים שמצבו טוב.",
+   tr:"spor-ta-I nif-TSA be-ma-ha-LACH mis-CHAK E-mesh. hu pu-NA le-beit cho-LIM. ha-rof-IM o-me-RIM she-ma-tsa-VO tov.",
+   ru:"Спортсмен получил травму во время вчерашней игры. Доставлен в больницу. Врачи говорят, что состояние хорошее."},
+  {cat:"culture",label:"🚒 Культура",
+   he:"שירות הכבאות ישראל פתח מרכז חדש לחינוך בטיחות. ילדים ומבוגרים יכולים להגיע. הסיורים ניתנים חינם.",
+   tr:"shi-RUT ha-kab-a-UT yis-ra-EL pa-TACH mer-KAZ cha-DASH le-chi-NUCH bit-a-CHON. ye-la-DIM u-mvu-ga-RIM ye-cho-LIM le-ha-GI-a. ha-si-u-RIM ni-ta-NIM chi-NAM.",
+   ru:"Израильская пожарная служба открыла центр обучения безопасности. Для детей и взрослых. Экскурсии бесплатные."},
+  {cat:"science",label:"🚨 Наука",
+   he:"ישראל פיתחה מערכת אזהרה חדשה לרעידות אדמה. האזהרה תינתן שלושים שניות לפני. זה יאפשר פינוי מוקדם.",
+   tr:"yis-ra-EL pi-te-CHA ma-a-RE-chet az-ha-RA cha-da-SHA le-re-i-DOT a-da-MA. ha-az-ha-RA ti-na-TEN shlo-SHIM shni-YOT le-fa-NEI. ze ye-a-SHER pi-NUY muk-DAM.",
+   ru:"Израиль создал новую систему предупреждения о землетрясениях. Предупреждение за тридцать секунд. Позволит эвакуироваться заранее."},
+  {cat:"politics",label:"🚔 Политика",
+   he:"המשטרה ישראל הגדילה את הנוכחות בעיר. מאה שוטרים נוספים בתל אביב. הפשיעה ירדה ב-20 אחוז.",
+   tr:"ha-mish-ta-RA yis-ra-EL hig-di-LA et ha-no-chu-CHUT ba-IR. me-A shot-re-RIM no-sa-FIM be-tel a-VIV. ha-pshi-A ya-re-DA be-es-RIM a-CHU-zim.",
+   ru:"Полиция Израиля увеличила присутствие в городе. Сто дополнительных офицеров в Тель-Авиве. Преступность снизилась на двадцать процентов."},
+],
+[// н5 д3 — Интернет
+  {cat:"weather",label:"🌤️ Погода",
+   he:"היום מזג אוויר נעים לשבת בבית קפה. עשרים ושש מעלות. ניתן לאכול בחוץ.",
+   tr:"ha-YOM ME-zeg a-VIR na-IM la-SHE-vet be-beit ka-FE. es-RIM ve-SHESH ma-a-LOT. ni-TAN le-e-CHOL ba-CHUTS.",
+   ru:"Приятная погода, чтобы посидеть в кафе. Двадцать шесть градусов. Можно есть на улице."},
+  {cat:"sport",label:"📱 Спорт",
+   he:"אפליקציית ספורט ישראלית הגיעה למיליון משתמשים. האפליקציה עוקבת אחר ביצועי ספורטאים. הורידו אותה בחינם.",
+   tr:"ap-li-ka-TSYAT sport yis-re-e-LIT hi-GI-a le-mil-YON mish-ta-me-SHIM. ha-ap-li-ka-TSYA o-KE-vet a-char bi-tsu-EI spor-ta-IM. ho-RI-du o-TAH be-chi-NAM.",
+   ru:"Израильское спортивное приложение достигло миллиона пользователей. Отслеживает показатели спортсменов. Скачайте бесплатно."},
+  {cat:"culture",label:"💻 Культура",
+   he:"פסטיבל הטכנולוגיה של ישראל נפתח בתל אביב. חברות מחמישים מדינות הציגו. ישראל נקראת עמק הסיליקון שלנו.",
+   tr:"pes-ti-VAL ha-tech-no-lo-GYA shel yis-ra-EL nif-TACH be-tel a-VIV. chav-ROT me-cha-mi-SHIM me-di-NOT hit-sI-gu. yis-ra-EL nik-RE-et E-mek ha-si-li-KON she-LA-nu.",
+   ru:"Технологический фестиваль Израиля открылся в Тель-Авиве. Компании из пятидесяти стран. Израиль — наша Кремниевая долина."},
+  {cat:"science",label:"📶 Наука",
+   he:"ישראל השיקה רשת 6G ניסיונית. המהירות גבוהה פי עשרה מ-5G. זה יאפשר חיבור עולמי מהיר.",
+   tr:"yis-ra-EL hish-KI-a rish-NET 6G ni-si-yo-NIT. ha-me-hi-RUT gvo-HA pi a-SA-ra mi-5G. ze ye-a-SHER chi-BUR o-la-MI ma-HIR.",
+   ru:"Израиль запустил экспериментальную сеть 6G. Скорость в десять раз выше 5G. Обеспечит быстрое глобальное подключение."},
+  {cat:"politics",label:"🌐 Политика",
+   he:"ממשלת ישראל השיקה מדיניות חדשה לאינטרנט חינמי. כל אזרח יקבל קצב בסיסי בחינם. זה יצמצם פערים דיגיטליים.",
+   tr:"mem-she-LET yis-ra-EL hish-KI-a me-di-ni-YUT cha-da-SHA le-in-ter-NET chi-na-MI. kol ez-RACH ye-ka-BEL KE-tsev be-si-SI be-chi-NAM. ze yits-MTSEM pe-a-RIM di-gi-ta-LI-yim.",
+   ru:"Правительство запустило политику бесплатного интернета. Каждый гражданин получит базовую скорость. Сократит цифровое неравенство."},
+],
+[// н5 д4 — Пляж
+  {cat:"weather",label:"🌊 Погода",
+   he:"היום יום מושלם לחוף הים. שמש מלאה ועשרים ושמונה מעלות. הים רגוע ונעים לרחצה.",
+   tr:"ha-YOM yom mu-sha-LAM le-CHOF ha-YAM. SHE-mesh me-le-A ve-es-RIM u-shmo-NE ma-a-LOT. ha-YAM ra-GU-a ve-na-IM li-rchi-TSA.",
+   ru:"Сегодня идеальный день для пляжа. Полное солнце и двадцать восемь градусов. Море спокойное и приятное."},
+  {cat:"sport",label:"🏄 Спорт",
+   he:"אליפות ישראל בגלישה על גלים התקיימה בחוף הים. גולש ישראלי צעיר ניצח. הגלים היו גבוהים השנה.",
+   tr:"a-lu-FUT yis-ra-EL be-gli-SHA al ga-LIM hit-ka-Y-ma be-CHOF ha-YAM. go-LESH yis-re-e-LI tsa-IR ni-TSACH. ha-ga-LIM ha-YU gvo-HIM ha-sha-NA.",
+   ru:"Чемпионат Израиля по серфингу прошёл на берегу. Молодой израильский сёрфер победил. Волны в этом году высокие."},
+  {cat:"culture",label:"🏖️ Культура",
+   he:"חופי תל אביב קיבלו דגל כחול לאיכות המים. זה הכבוד הרביעי ברציפות. החופים נקיים ובטוחים.",
+   tr:"cho-FEI tel a-VIV ki-be-LU dag-EL ka-CHOL le-i-CHUT ha-MA-yim. ze ha-ka-VOD ha-re-vi-I be-rits-i-FUT. ha-cho-FIM ne-ki-IM u-vtu-CHIM.",
+   ru:"Пляжи Тель-Авива получили «Голубой флаг» за качество воды. Четвёртый год подряд. Пляжи чистые и безопасные."},
+  {cat:"science",label:"🌊 Наука",
+   he:"מדענים ישראלים חוקרים את השוניות בים האדום. הם גילו מינים חדשים של דגים. המחקר יסייע לשמירת הטבע.",
+   tr:"mad-a-NIM yis-re-e-LIM cho-ke-RIM et ha-shu-ni-YOT be-YAM ha-a-DOM. hem gi-LU mi-NIM cha-da-SHIM shel da-GIM. ha-mech-KAR ye-sa-YEA li-shmi-RAT ha-TE-va.",
+   ru:"Учёные исследуют коралловые рифы в Красном море. Обнаружены новые виды рыб. Исследование поможет охране природы."},
+  {cat:"politics",label:"🏊 Политика",
+   he:"עיריית תל אביב השקיעה כסף לשיפור החופים. ייבנו מקלחות ושירותים חדשים. הפרויקט יסתיים בקיץ.",
+   tr:"i-ri-YAT tel a-VIV hash-kI-a KE-sef le-shi-PUR ha-cho-FIM. yi-ba-NU mik-la-CHOT ve-shiru-TIM cha-da-SHIM. ha-pro-EKT ye-sa-TE-yem ba-KA-yits.",
+   ru:"Мэрия Тель-Авива вложила деньги в улучшение пляжей. Будут построены новые душевые и туалеты. Проект завершится летом."},
+],
+[// н5 д5 — Комбо
+  {cat:"weather",label:"🌤️ Погода",
+   he:"שבוע מגוון: שמש בדרום, גשם בצפון. כדאי לבדוק תחזית לפני יציאה. ממוצע ארצי של עשרים וארבע מעלות.",
+   tr:"sha-VU-a me-gu-VAN: SHE-mesh ba-da-ROM, GE-shem ba-tsa-FON. kda-I liv-DOK tach-ZIT lif-NEI ye-tsi-A. me-mu-TSAL ar-tsi shel es-RIM ve-ar-BA ma-a-LOT.",
+   ru:"Разнообразная неделя: юг солнечный, север дождливый. Проверяйте прогноз. Средняя по стране — двадцать четыре градуса."},
+  {cat:"sport",label:"🥇 Спорт",
+   he:"שחיין ישראלי זכה במדל זהב. זה הישג היסטורי לספורט הישראלי. ראש הממשלה שיגר מברק ברכה.",
+   tr:"scha-YAN yis-re-e-LI za-CHA be-me-DAL za-HAV. ze hish-EG his-to-RI le-sport ha-yis-re-e-LI. rosh ha-mem-sha-LA shi-GER miv-RAK bra-CHA.",
+   ru:"Израильский пловец завоевал золотую медаль. Исторический результат для израильского спорта. Премьер послал поздравительную телеграмму."},
+  {cat:"culture",label:"🌐 Культура",
+   he:"שבוע הלשון העברית חוגג מאה ועשרים שנה. אירועים בכל הארץ. עברית - שפה שחזרה לחיים.",
+   tr:"shvu-A ha-la-SHON ha-iv-RIT cho-GEG me-A ve-es-RIM sha-NA. e-ru-AIM be-chol ha-A-rets. iv-RIT - sha-FA she-cha-ze-RA la-cha-YIM.",
+   ru:"Неделя ивритского языка отмечает сто двадцать лет. Мероприятия по всей стране. Иврит — язык, вернувшийся к жизни."},
+  {cat:"science",label:"📡 Наука",
+   he:"ישראל שיגרה לוויין תקשורת חדש. הוא יספק שידורים לכל חלקי ישראל. גם אזורים מרוחקים יחוברו.",
+   tr:"yis-ra-EL shig-RA lav-YAN tik-sho-RET cha-DASH. hu ye-sa-PEK shi-du-RIM le-chol chel-KEI yis-ra-EL. gam e-zu-RIM me-ru-cha-KIM ye-chu-be-RU.",
+   ru:"Израиль запустил новый коммуникационный спутник. Обеспечит вещание во все части страны. Подключатся даже отдалённые районы."},
+  {cat:"politics",label:"🤝 Политика",
+   he:"ישראל חתמה על הסכם שלום עם עוד מדינה. זה הסכם השלום הרביעי. ראש הממשלה אמר שזה יום היסטורי.",
+   tr:"yis-ra-EL chat-MA al hes-KEM sha-LOM im OD me-di-NA. ze hes-KEM ha-sha-LOM ha-re-vi-I. rosh ha-mem-sha-LA a-MAR she-ze yom his-to-RI.",
+   ru:"Израиль подписал мирное соглашение ещё с одной страной. Четвёртое мирное соглашение. Премьер назвал это историческим днём."},
+],
+],// конец недели 5
+[// ═══ НЕДЕЛЯ 6 ═══
+[// н6 д1 — Кухня
+  {cat:"weather",label:"☀️ Погода",
+   he:"יום מושלם לסיור בשוק ולאכול בחוץ. עשרים ותשע מעלות. שמש עד השקיעה.",
+   tr:"yom mu-sha-LAM le-si-UR ba-SHUK ve-le-e-CHOL ba-CHUTS. es-RIM ve-TE-sha ma-a-LOT. SHE-mesh ad ha-shki-A.",
+   ru:"Идеальный день для прогулки на рынке и еды на улице. Двадцать девять градусов. Солнце до заката."},
+  {cat:"sport",label:"🥙 Спорт",
+   he:"ריצת הכשרות השנתית של ישראל התקיימה היום. אנשים רצו בלבוש חגיגי. המרוץ היה מהנה מאוד.",
+   tr:"ri-TSAT ha-ko-she-RUT ha-sha-na-TIT shel yis-ra-EL hit-ka-Y-ma ha-YOM. a-na-SHIM ra-TSU be-lvu-SH cha-gi-GI. ha-me-ROTS ha-YA me-ha-NE me-OD.",
+   ru:"Ежегодный «кошерный забег» Израиля состоялся сегодня. Люди бежали в праздничной одежде. Очень весёлый пробег."},
+  {cat:"culture",label:"🍽️ Культура",
+   he:"שבוע האוכל הישראלי נפתח בתל אביב. שלושים שפים מפורסמים ישתתפו. כרטיסים לכל הערבים נמכרו.",
+   tr:"shvu-A ha-O-chel ha-yis-re-e-LI nif-TACH be-tel a-VIV. shlo-SHIM sha-FIM me-fur-sa-MIM yish-ta-te-FU. kar-ti-SIM le-chol ha-a-ra-VIM nim-KE-ru.",
+   ru:"Неделя израильской кухни открылась в Тель-Авиве. Тридцать знаменитых шеф-поваров. Билеты на все вечера распроданы."},
+  {cat:"science",label:"🥗 Наука",
+   he:"מדענים ישראלים חקרו את התזונה הים תיכונית. היא מפחיתה מחלות לב ב-30 אחוז. מומלץ לאכול הרבה ירקות.",
+   tr:"mad-a-NIM yis-re-e-LIM chak-RU et ha-tzu-na ha-YAM ti-ko-NIT. hi me-fa-CHI-tet ma-cha-LOT lev be-shlo-SHIM a-CHU-zim. mu-MLAS le-e-CHOL har-BE ye-ra-KOT.",
+   ru:"Учёные исследовали средиземноморскую диету. Сокращает болезни сердца на тридцать процентов. Рекомендуется есть много овощей."},
+  {cat:"politics",label:"🌿 Политика",
+   he:"משרד הבריאות פרסם כללים חדשים לתיוג מזון. יהיה ברור יותר מה בריא. הצרכנים ישמחו.",
+   tr:"mis-RAD ha-bri-UT pir-SEM kla-LIM cha-da-SHIM le-ti-YUG ma-ZON. yih-YE ba-RUR yo-TER ma ba-RI. ha-tsrcha-NIM yis-ma-CHU.",
+   ru:"Минздрав опубликовал новые правила маркировки продуктов. Будет понятнее что полезно. Потребители будут рады."},
+],
+[// н6 д2 — Религия
+  {cat:"weather",label:"🕍 Погода",
+   he:"שבת שלום! מזג אוויר נעים לצאת לבית הכנסת. עשרים ושש מעלות ושמש.",
+   tr:"sha-BAT sha-LOM! ME-zeg a-VIR na-IM la-TSET le-beit ha-kne-SET. es-RIM ve-SHESH ma-a-LOT ve-SHE-mesh.",
+   ru:"Шаббат шалом! Приятная погода идти в синагогу. Двадцать шесть градусов и солнце."},
+  {cat:"sport",label:"⛷️ Спорт",
+   he:"ספורטאי ישראלי זכה במדל בסקי. זה הישג נדיר לישראל. הוא אומן בהרי האלפים.",
+   tr:"spor-ta-I yis-re-e-LI za-CHA be-me-DAL be-SKI. ze hish-EG na-DIR le-yis-ra-EL. hu u-MAN be-ha-REI ha-al-PIM.",
+   ru:"Израильский спортсмен выиграл медаль в лыжах. Редкость для Израиля. Тренировался в Альпах."},
+  {cat:"culture",label:"🕌 Культура",
+   he:"הכותל המערבי קיבל שיפוץ חדש. הרחבה החדשה תכיל יותר מבקרים. כמיליון אנשים מגיעים כל שנה.",
+   tr:"ha-KO-tel ha-ma-a-ra-VI ki-BEL shi-PUTS cha-DASH. ha-har-cha-VA ha-cha-da-SHA ta-CHIL yo-TER mev-ka-RIM. ke-mil-YON a-na-SHIM ma-gi-IM kol sha-NA.",
+   ru:"Стена плача прошла реконструкцию. Новая площадка вместит больше посетителей. Около миллиона человек ежегодно."},
+  {cat:"science",label:"📜 Наука",
+   he:"מדענים ישראלים גילו קטע חדש של מגילות ים המלח. הקטע מדבר על חיי יהודים עתיקים. זה גילוי היסטורי חשוב.",
+   tr:"mad-a-NIM yis-re-e-LIM gi-LU ke-TA cha-DASH shel me-gi-LOT yam ha-ME-lach. ha-ke-TA me-da-BER al cha-YEI ye-hu-DIM a-ti-KIM. ze gi-LUI his-to-RI cha-SHUV.",
+   ru:"Учёные нашли новый фрагмент свитков Мёртвого моря. О жизни древних евреев. Важное историческое открытие."},
+  {cat:"politics",label:"✡️ Политика",
+   he:"ממשלת ישראל הכריזה על תוכנית חדשה לשיפוץ אתרי קודש. ישקעו מיליארד שקל. הפרויקט ייקח שלוש שנים.",
+   tr:"mem-she-LET yis-ra-EL hich-ri-ZA al toch-NIT cha-da-SHA le-shi-PUTS at-REI KO-desh. yush-KE-u mil-YARD SHE-kel. ha-pro-EKT yi-KA-che sha-LOSH sha-NIM.",
+   ru:"Правительство объявило план реконструкции святых мест. Инвестиции — миллиард шекелей. Проект займёт три года."},
+],
+[// н6 д3 — Ночная жизнь
+  {cat:"weather",label:"🌙 Погода",
+   he:"ערב מושלם לצאת לבר. שמונה עשרה מעלות ולא רוח. הלילה מוזיקת ג'אז בנמל תל אביב.",
+   tr:"E-rev mu-sha-LAM la-TSET le-BAR. shmo-NE es-RE ma-a-LOT ve-lo RU-ach. ha-LAY-la mu-zi-KAT JAZZ be-na-MAL tel a-VIV.",
+   ru:"Идеальный вечер для бара. Восемнадцать градусов и безветренно. Ночью джаз в порту Тель-Авива."},
+  {cat:"sport",label:"🎾 Спорт",
+   he:"גמר הטניס הישראלי יתקיים הערב. שתי שחקניות מצוינות ישחקו. הכרטיסים נמכרו כולם.",
+   tr:"ga-MAR ha-TE-nis ha-yis-re-e-LI yit-ka-YEM ha-E-rev. shtei sach-ka-NI-yot me-tsu-ya-NOT yis-cha-KU. ha-kar-ti-SIM nim-ke-RU ku-LAM.",
+   ru:"Финал израильского тенниса сегодня вечером. Две отличные игроки. Все билеты распроданы."},
+  {cat:"culture",label:"🎶 Культура",
+   he:"פסטיבל הג'אז בתל אביב נפתח הלילה. עשרים אמנים מהעולם ישחקו. הכניסה עשרים שקל.",
+   tr:"pes-ti-VAL ha-JAZZ be-tel a-VIV nif-TACH ha-LAY-la. es-RIM a-ma-NIM me-ha-o-LAM yis-cha-KU. ha-kni-SA es-RIM SHE-kel.",
+   ru:"Джазовый фестиваль в Тель-Авиве открывается ночью. Двадцать артистов со всего мира. Вход двадцать шекелей."},
+  {cat:"science",label:"🎧 Наука",
+   he:"מדענים ישראלים מחקרו את השפעת המוזיקה על בריאות הנפש. מוזיקה מפחיתה לחץ ב-40 אחוז. מומלץ להאזין מדי יום.",
+   tr:"mad-a-NIM yis-re-e-LIM mach-ke-RU et hash-pa-AT ha-mu-zi-KA al bri-UT ha-ne-FESH. mu-zi-KA me-fa-CHI-tet la-CHATS be-ar-ba-IM a-CHU-zim. mu-MLAS le-haz-IN mi-dei yom.",
+   ru:"Учёные исследовали влияние музыки на психическое здоровье. Снижает стресс на сорок процентов. Рекомендуется слушать ежедневно."},
+  {cat:"politics",label:"🌆 Политика",
+   he:"עיריית תל אביב הרחיבה את שעות הפעילות של הבר ברחוב. עכשיו בתי קפה יכולים להיות פתוחים עד שלוש לילה.",
+   tr:"i-ri-YAT tel a-VIV her-chi-VA et sha-OT ha-pe-i-LUT shel ha-BAR ba-rcho-VOT. ach-SHAV ba-TEI ka-FE ye-cho-LIM li-HYot ptu-CHIM ad sha-LOSH LAY-la.",
+   ru:"Мэрия расширила часы работы уличных баров. Теперь кафе могут работать до трёх ночи."},
+],
+[// н6 д4 — Числа
+  {cat:"weather",label:"🌡️ Погода",
+   he:"תחזית מספרים: שלושים ושניים מעלות מחר. עשרים ושמונה בסוף השבוע. ארבעים בחודש הבא.",
+   tr:"tach-ZIT mis-pa-RIM: shlo-SHIM u-shta-YIM ma-a-LOT ma-CHAR. es-RIM u-shmo-NE be-SOF ha-sha-VU-a. ar-ba-IM be-CHO-desh ha-BA.",
+   ru:"Прогноз в цифрах: тридцать два градуса завтра. Двадцать восемь в выходные. Сорок в следующем месяце."},
+  {cat:"sport",label:"🔢 Спорт",
+   he:"מכבי תל אביב ניצחה בתוצאה של מאה לשמונים ושניים. זה שיא נקודות עונה לקבוצה. עשרים ושלושה שחקנים השתתפו.",
+   tr:"ma-ka-BI tel a-VIV nits-CHA be-to-tsa-A shel me-A le-shmo-NIM u-shta-YIM. ze shi-A nku-DOT o-NA la-kvu-TSA. es-RIM ve-sha-lo-SHA sach-ka-NIM hish-ta-te-FU.",
+   ru:"«Маккаби» победили со счётом сто — восемьдесят два. Рекорд очков за сезон. Двадцать три игрока участвовали."},
+  {cat:"culture",label:"🔢 Культура",
+   he:"מוזיאון המספרים בירושלים נפתח השבוע. ילדים לומדים מתמטיקה בצורה מהנה. כבר ביקרו חמשת אלפים ילדים.",
+   tr:"mu-ze-ON ha-mis-pa-RIM bi-ru-sha-LA-yim nif-TACH ha-sha-VU-a. ye-la-DIM lom-DIM ma-te-ma-TI-ka be-tsu-RA me-ha-NE. ke-VAR bi-ke-RU cha-ME-shet a-la-FIM ye-la-DIM.",
+   ru:"Музей чисел в Иерусалиме открылся на этой неделе. Дети учат математику в игровой форме. Уже посетили пять тысяч детей."},
+  {cat:"science",label:"📊 Наука",
+   he:"ישראל נמצאת במקום שישי בעולם בפיתוח טכנולוגי. לפי דו''ח חדש. ישנם אלפי סטארטאפים בישראל.",
+   tr:"yis-ra-EL nim-TSET ba-ma-KOM ha-shi-SHI ba-o-LAM be-fi-TU-ach tech-no-lo-GI. le-fi du-ACH cha-DASH. ye-shnam a-la-FIM star-ta-PIM be-yis-ra-EL.",
+   ru:"Израиль занимает шестое место в мире по технологическому развитию. По новому докладу. Тысячи стартапов в Израиле."},
+  {cat:"politics",label:"💰 Политика",
+   he:"תקציב המדינה לשנה הבאה הוא שלוש מאות ועשרים מיליארד שקל. עשרה אחוז יוקדשו לחינוך. חמישה אחוז לתרבות.",
+   tr:"tak-TSIV ha-me-di-NA la-sha-NA ha-ba-A hu sha-LOSH me-OT ve-es-RIM mil-YARD SHE-kel. a-SA-ra a-CHU-zim yu-kad-SHU le-chi-NUCH. cha-mi-SHA a-CHU-zim le-tar-BUT.",
+   ru:"Государственный бюджет на следующий год — триста двадцать миллиардов шекелей. Десять процентов на образование. Пять — на культуру."},
+],
+[// н6 д5 — Комбо
+  {cat:"weather",label:"🌞 Погода",
+   he:"שבוע מצוין לטיולים, לאוכל ולתרבות. טמפרטורות בין עשרים לשלושים. לא יהיה גשם כלל.",
+   tr:"sha-VU-a me-tsu-YAN le-ti-yu-LIM, le-O-chel u-le-tar-BUT. tem-pe-ra-TU-rot bein es-RIM li-shlo-SHIM. lo yih-YE GE-shem klal.",
+   ru:"Отличная неделя для прогулок, еды и культуры. Двадцать — тридцать градусов. Без дождей вообще."},
+  {cat:"sport",label:"🏅 Спорт",
+   he:"ישראל קיבלה שישה מדלים בתחרות בינלאומית. שלושה זהב, שניים כסף ואחד ארד. שיא היסטורי.",
+   tr:"yis-ra-EL ki-be-LA shi-SHA me-da-LIM be-tcha-RUT bein-le-u-MIT. shlo-SHA za-HAV, shna-YIM KE-sef ve-e-CHAD e-RED. shi-A his-to-RI.",
+   ru:"Израиль получил шесть медалей на международных соревнованиях. Три золота, два серебра, одна бронза. Исторический рекорд."},
+  {cat:"culture",label:"🎭 Культура",
+   he:"סוף שבוע תרבות בתל אביב: מוזיקה, אוכל, תיאטרון. עשרות אירועים בכל העיר. כניסה לרוב האירועים חינם.",
+   tr:"sof sha-VU-a tar-BUT be-tel a-VIV: mu-zi-KA, O-chel, te-at-RON. a-sa-ROT e-ru-AIM be-chol ha-IR. kni-SA le-rov ha-e-ru-AIM chi-NAM.",
+   ru:"Культурные выходные в Тель-Авиве: музыка, еда, театр. Десятки событий по всему городу. Большинство бесплатно."},
+  {cat:"science",label:"🔬 Наука",
+   he:"אוניברסיטת תל אביב הכריזה על עשר תגליות חדשות השנה. בתחומי רפואה, טכנולוגיה וסביבה. ישראל מובילה מחקר עולמי.",
+   tr:"u-ni-ver-si-TAT tel a-VIV hich-ri-ZA al E-ser tag-li-YOT cha-da-SHOT ha-sha-NA. be-tchu-MEI re-fu-A, tech-no-lo-GYA ve-svi-VA. yis-ra-EL mo-vi-LA mech-KAR o-la-MI.",
+   ru:"Университет Тель-Авива объявил о десяти новых открытиях в году. В медицине, технологиях и экологии. Израиль лидирует в мировых исследованиях."},
+  {cat:"politics",label:"🌍 Политика",
+   he:"ישראל פתחה שגרירות בעוד שלוש מדינות. כעת יש לה שגרירויות בכל יבשות העולם. זה הישג דיפלומטי.",
+   tr:"yis-ra-EL pa-TA-cha shgri-RUT be-OD sha-LOSH me-di-NOT. ke-ET yesh la shgri-ru-YOT be-chol yab-a-SHOT ha-o-LAM. ze hish-EG dip-lo-ma-TI.",
+   ru:"Израиль открыл посольства ещё в трёх странах. Теперь есть посольства на всех континентах. Дипломатический успех."},
+],
+],// конец недели 6
+[// ═══ НЕДЕЛЯ 7 ═══
+[// н7 д1 — Аренда
+  {cat:"weather",label:"🌤️ Погода",
+   he:"יום טוב לחפש דירה בעיר. לא חם ולא קר. עשרים ושתיים מעלות נעים.",
+   tr:"yom TOV le-cha-PESH di-RA ba-IR. lo CHAM ve-lo KAR. es-RIM u-shta-YIM ma-a-LOT na-IM.",
+   ru:"Хороший день искать квартиру в городе. Не жарко и не холодно. Приятные двадцать два градуса."},
+  {cat:"sport",label:"🏡 Спорт",
+   he:"ספורטאים ישראלים רוכשים דירות ליד מרכז האימון. הם מעדיפים שכנים שקטים. מחיר הדירות עלה ב-10 אחוז.",
+   tr:"spor-ta-IM yis-re-e-LIM roch-SHIM di-ROT le-yad mer-KAZ ha-i-MUN. hem me-ad-fi-RIM shche-NIM shke-TIM. me-CHIR ha-di-ROT a-LA be-E-ser a-CHU-zim.",
+   ru:"Израильские спортсмены покупают квартиры рядом с тренировочным центром. Предпочитают тихих соседей. Цены выросли на десять процентов."},
+  {cat:"culture",label:"🏘️ Культура",
+   he:"שכונה חדשה נבנית בדרום תל אביב. תהיה שם תרבות מגוונת. שלוש מאות דירות יהיו זמינות.",
+   tr:"shchu-NA cha-da-SHA niv-NIT be-da-ROM tel a-VIV. tih-YE sham tar-BUT me-gu-VE-net. sha-LOSH me-OT di-ROT yih-YU zmi-NOT.",
+   ru:"Новый район строится на юге Тель-Авива. Разнообразная культурная среда. Триста квартир в продаже."},
+  {cat:"science",label:"🏗️ Наука",
+   he:"חברת בנייה ישראלית פיתחה שיטה חדשה לבנות בתים. הבנייה מהירה פי שלושה. החומרים ידידותיים לסביבה.",
+   tr:"chev-RAT bni-YA yis-re-e-LIT pi-te-CHA shi-TA cha-da-SHA liv-NOT ba-TIM. ha-bni-YA me-hi-RA pi shlo-SHA. ha-cho-mer ydi-du-TI-yim le-svi-VA.",
+   ru:"Строительная компания разработала новый метод возведения домов. Стройка в три раза быстрее. Материалы экологичны."},
+  {cat:"politics",label:"🏠 Политика",
+   he:"ממשלת ישראל הכריזה על תוכנית דיור חדשה. ייבנו חמישים אלף יחידות דיור. מיועד למשפחות צעירות.",
+   tr:"mem-she-LET yis-ra-EL hich-ri-ZA al toch-NIT di-YUR cha-da-SHA. yi-ba-NU cha-mi-SHIM E-lef ye-chi-DOT di-YUR. me-yu-AD le-mish-pa-CHOT tse-i-ROT.",
+   ru:"Правительство объявило новую жилищную программу. Будет построено пятьдесят тысяч единиц жилья. Для молодых семей."},
+],
+[// н7 д2 — Поломки
+  {cat:"weather",label:"🌩️ Погода",
+   he:"סופת ברקים הפילה עצים ועמודי חשמל. חלק מהעיר ללא חשמל. העירייה עובדת לתיקון.",
+   tr:"su-FAT bra-KIM hi-PI-la a-TSIM ve-a-mu-DEI chash-MAL. CHE-lek me-ha-IR le-lo chash-MAL. ha-i-ri-YA o-VE-det le-ti-KUN.",
+   ru:"Гроза повалила деревья и столбы. Часть города без электричества. Мэрия занимается ремонтом."},
+  {cat:"sport",label:"🔧 Спорт",
+   he:"האיצטדיון של הפועל עובר שיפוץ גדול. המשחקים יועברו לאיצטדיון השכן. הפרויקט ייקח שישה חודשים.",
+   tr:"ha-ats-ta-di-ON shel ha-po-EL o-VER shi-PUTS ga-DOL. ha-mis-cha-KIM yu-a-ve-RU le-ats-ta-di-ON ha-sha-CHEN. ha-pro-EKT yi-KA-che shi-SHA cha-da-SHIM.",
+   ru:"Стадион «Апоэля» проходит масштабную реновацию. Матчи перенесут на соседний стадион. Проект займёт шесть месяцев."},
+  {cat:"culture",label:"🔨 Культура",
+   he:"מוזיאון ישראל בירושלים סגור לשיפוצים. ייפתח מחדש בעוד שלושה חודשים. חלק מהתערוכות יעברו לאתר אחר.",
+   tr:"mu-ze-ON yis-ra-EL bi-ru-sha-LA-yim sa-GUR le-shi-pu-TSIM. yi-pa-TACH me-cha-DASH be-OD sha-lo-SHA cha-da-SHIM. CHE-lek me-ha-ta-a-ru-CHOT ya-av-RU le-a-TAR a-CHER.",
+   ru:"Музей Израиля в Иерусалиме закрыт на ремонт. Откроется снова через три месяца. Часть выставок переедет."},
+  {cat:"science",label:"⚡ Наука",
+   he:"חברת חשמל ישראל פיתחה מערכת תיקון חכמה. הנזקים יתוקנו פי שלושה מהר יותר. פחות הפסקות חשמל.",
+   tr:"chev-RAT chash-MAL yis-ra-EL pi-te-CHA ma-a-RE-chet ti-KUN chach-MA. ha-ne-za-KIM ye-tu-ke-NU pi sha-lo-SHA ma-HER yo-TER. pa-CHOT haf-sa-KOT chash-MAL.",
+   ru:"Электрокомпания разработала умную систему ремонта. Неисправности устраняются в три раза быстрее. Меньше отключений электричества."},
+  {cat:"politics",label:"🔌 Политика",
+   he:"שר האנרגיה הכריז על השקעה של מיליארד שקל בתשתיות חשמל. זה יפחית הפסקות חשמל בעתיד. הפרויקט יסתיים בעוד שלוש שנים.",
+   tr:"sar ha-e-ner-GYA hich-RIZ al hash-ka-A shel mil-YARD SHE-kel be-tash-ti-YOT chash-MAL. ze ye-fa-CHIT haf-sa-KOT chash-MAL ba-a-TID. ha-pro-EKT ye-sa-TE-yem be-OD sha-LOSH sha-NIM.",
+   ru:"Министр энергетики объявил об инвестиции миллиарда шекелей в электросети. Сократит отключения в будущем. Завершение через три года."},
+],
+[// н7 д3 — Почта
+  {cat:"weather",label:"🌧️ Погода",
+   he:"יום גשום לשבת בבית. שלוש עשרה מעלות ורוח. אם אתם חייבים לצאת, לקחו מטרייה.",
+   tr:"yom ga-SHUM la-SHE-vet ba-BA-yit. sha-LOSH es-RE ma-a-LOT ve-RU-ach. im a-TEM cha-ya-VIM la-TSET, ka-CHU mit-ri-YA.",
+   ru:"Дождливый день, лучше остаться дома. Тринадцать градусов и ветер. Если нужно выходить — берите зонт."},
+  {cat:"sport",label:"📦 Спорт",
+   he:"קבוצת ספורט ישראלית שלחה ציוד למדינות עניות. זה מחווה נדיבה מהקבוצה. מאות ילדים שמחו לקבל.",
+   tr:"kvu-TSAT sport yis-re-e-LIT shil-CHA tsi-YUD le-me-di-NOT a-ni-YOT. ze ma-cha-VE ne-di-VA me-ha-kvu-TSA. me-OT ye-la-DIM sam-CHU le-ka-BEL.",
+   ru:"Израильская спортивная команда отправила снаряжение в бедные страны. Щедрый жест команды. Сотни детей обрадовались."},
+  {cat:"culture",label:"📮 Культура",
+   he:"דואר ישראל חגג מאה שנה להיווסדו. הייתה תערוכה על היסטוריית הדואר. בולים היסטוריים הוצגו.",
+   tr:"do-AR yis-ra-EL cha-GAG me-A sha-NA le-hi-va-se-DO. hay-TA ta-a-ru-CHA al his-to-ryat ha-do-AR. bu-LIM his-to-RI-yim hu-tse-GU.",
+   ru:"Почта Израиля отметила сто лет со дня основания. Выставка об истории почты. Показаны исторические марки."},
+  {cat:"science",label:"🚁 Наука",
+   he:"חברת משלוחים ישראלית ניסתה משלוח בדרון. הדרון הגיע בעשרים דקות. זה מהפכה בשוק המשלוחים.",
+   tr:"chev-RAT mish-lo-CHIM yis-re-e-LIT ni-SE-ta mish-LO-ach be-dro-RON. ha-dro-RON hi-GI-a be-es-RIM da-KOT. ze mah-pe-CHA be-SHUK ha-mish-lo-CHIM.",
+   ru:"Израильская компания испытала доставку дроном. Дрон прибыл за двадцать минут. Революция на рынке доставки."},
+  {cat:"politics",label:"📬 Политика",
+   he:"ממשלת ישראל הכריזה שדואר ישראל יוכל לשלוח חבילות לרוסיה. השירות יחודש בחודש הבא. ישראלים רבים שמחים.",
+   tr:"mem-she-LET yis-ra-EL hich-ri-ZA she-do-AR yis-ra-EL yu-CHAL lish-LO-ach cha-vi-LOT le-rus-YA. ha-shi-RUT ye-chu-DASH be-CHO-desh ha-BA. yis-re-e-LIM ra-BIM sme-CHIM.",
+   ru:"Правительство объявило: «Почта Израиля» сможет отправлять посылки в Россию. Сервис возобновится в следующем месяце. Многие израильтяне рады."},
+],
+[// н7 д4 — Природа
+  {cat:"weather",label:"🌿 Погода",
+   he:"יום מושלם לטיול בטבע. עשרים ושלוש מעלות ושמש. מומלץ לקחת מים ולבישה נוחה.",
+   tr:"yom mu-sha-LAM le-ti-YUL ba-TE-va. es-RIM ve-sha-LOSH ma-a-LOT ve-SHE-mesh. mu-MLAS la-KA-chat MA-yim u-le-vi-SHA no-CHA.",
+   ru:"Идеальный день для прогулки на природе. Двадцать три градуса и солнце. Возьмите воду и удобную одежду."},
+  {cat:"sport",label:"🧗 Спорт",
+   he:"תחרות טיפוס הרים לאומית התקיימה בנגב. עשרה מטפסים ישראלים השתתפו. הנוף היה מדהים.",
+   tr:"tcha-RUT ti-PUS ha-RIM le-u-MIT hit-ka-Y-ma ba-NE-gev. a-SA-ra me-ta-pe-SIM yis-re-e-LIM hish-ta-te-FU. ha-NOF ha-YA mad-HIM.",
+   ru:"Национальные соревнования по скалолазанию прошли в Негеве. Десять израильских скалолазов участвовали. Виды были потрясающие."},
+  {cat:"culture",label:"🌲 Культура",
+   he:"קרן קיימת לישראל נטעה מיליון עצים חדשים. הפרויקט נמשך עשר שנים. ישראל מוסיפה יערות ירוקים.",
+   tr:"ke-REN ka-YE-met le-yis-ra-EL nat-A mil-YON a-TSIM cha-da-SHIM. ha-pro-EKT nim-SHACH E-ser sha-NIM. yis-ra-EL mu-SI-fa ye-a-ROT ye-ru-KIM.",
+   ru:"Еврейский национальный фонд посадил миллион новых деревьев. Проект длится десять лет. Израиль расширяет зелёные леса."},
+  {cat:"science",label:"🦁 Наука",
+   he:"חוקרים ישראלים חקרו את חיות הבר בנגב. הם גילו מינים חדשים. הנגב הוא בית ייחודי לחיות רבות.",
+   tr:"cho-ke-RIM yis-re-e-LIM chak-RU et cha-YOT ha-BAR ba-NE-gev. hem gi-LU mi-NIM cha-da-SHIM. ha-NE-gev hu BEIT ye-chu-DI le-cha-YOT ra-BOT.",
+   ru:"Израильские учёные исследовали диких животных Негева. Обнаружены новые виды. Негев — уникальный дом для многих животных."},
+  {cat:"politics",label:"🌿 Политика",
+   he:"משרד הסביבה הכריז על תוכנית חדשה לשמירת הטבע. ייפתחו שמורות טבע חדשות. האזרחים יוכלו לבקר בחינם.",
+   tr:"mis-RAD ha-svi-VA hich-RIZ al toch-NIT cha-da-SHA li-shmi-RAT ha-TE-va. yi-pa-te-CHU shmu-ROT TE-va cha-da-SHOT. ha-ez-ra-CHIM yu-cha-LU le-va-KER be-chi-NAM.",
+   ru:"Министерство охраны природы объявило новый план. Откроются новые природные заповедники. Граждане смогут посещать бесплатно."},
+],
+[// н7 д5 — Комбо
+  {cat:"weather",label:"🌤️ Погода",
+   he:"שבוע מגוון: בוקר קריר וצהריים חם. ממוצע של עשרים וחמש מעלות. טוב לפעילות חוץ.",
+   tr:"sha-VU-a me-gu-VAN: BO-ker ka-RIR ve-tso-ho-RA-yim CHAM. me-mu-TSAL shel es-RIM ve-cha-MESH ma-a-LOT. TOV li-pe-i-LUT CHUTS.",
+   ru:"Разнообразная неделя: прохладное утро и тёплый полдень. Средняя двадцать пять градусов. Хорошо для активности на улице."},
+  {cat:"sport",label:"🏅 Спорт",
+   he:"ספורטאית ישראלית שברה שיא עולמי בקפיצה לגובה. היא קפצה שני מטר ושלושים. ההישג התפרסם בעולם.",
+   tr:"spor-ta-IT yis-re-e-LIT shav-RA shi-A o-la-MI be-kfi-TSA la-GO-va. hi kaf-TSA shna-YIM ME-ter ve-shlo-SHIM. ha-hish-EG hit-par-SEM ba-o-LAM.",
+   ru:"Израильская спортсменка побила мировой рекорд в прыжках в высоту. Прыгнула два метра тридцать. Успех прославился во всём мире."},
+  {cat:"culture",label:"📸 Культура",
+   he:"תערוכת צילום על יופי ישראל נפתחה בחיפה. מאה צלמים השתתפו. תמונות מהנגב, הים וירושלים.",
+   tr:"ta-a-ru-CHAT tsi-LUM al yo-FI yis-ra-EL nif-te-CHA be-CHEI-fa. me-A tsa-la-MIM hish-ta-te-FU. tmu-NOT me-ha-NE-gev, ha-YAM vi-ru-sha-LA-yim.",
+   ru:"Фотовыставка о красоте Израиля открылась в Хайфе. Сто фотографов участвовали. Снимки из Негева, моря и Иерусалима."},
+  {cat:"science",label:"🔬 Наука",
+   he:"מחקר ישראלי חדש מגלה שאוויר ים המלח מרפא. אנשים עם בעיות עור נהנים מביקור שם. הריכוז הנמוך של אלרגנים עוזר.",
+   tr:"mech-KAR yis-re-e-LI cha-DASH me-ga-LE she-a-VIR yam ha-ME-lach me-ra-PE. a-na-SHIM im be-a-YOT OR ne-he-NIM mi-bi-KUR sham. ha-ri-KUZ ha-na-MUCH shel a-ler-ge-NIM o-ZER.",
+   ru:"Новое израильское исследование: воздух Мёртвого моря лечит. Люди с кожными проблемами получают пользу. Низкая концентрация аллергенов помогает."},
+  {cat:"politics",label:"🌍 Политика",
+   he:"שר התיירות הכריז על תוכנית חדשה למשיכת תיירים. ישראל מכוונת למיליון תיירים נוספים. שדה התעופה יורחב.",
+   tr:"sar ha-ti-yu-RUT hich-RIZ al toch-NIT cha-da-SHA le-mshi-CHAT ta-ya-RIM. yis-ra-EL me-kav-VE-net le-mil-YON ta-ya-RIM no-sa-FIM. sde ha-te-u-FA ye-ru-CHAV.",
+   ru:"Министр туризма объявил план привлечения туристов. Израиль нацеливается на ещё миллион туристов. Аэропорт будет расширен."},
+],
+],// конец недели 7
+[// ═══ НЕДЕЛЯ 8 ═══
+[// н8 д1 — Аэропорт
+  {cat:"weather",label:"✈️ Погода",
+   he:"מזג האוויר בנמל התעופה בן גוריון: עשרים ושמונה מעלות ושמש. לא צפוי עיכוב בטיסות בגלל מזג אוויר.",
+   tr:"ME-zeg ha-a-VIR be-na-MAL ha-te-u-FA ben gu-RI-on: es-RIM u-shmo-NE ma-a-LOT ve-SHE-mesh. lo tsa-FUI i-KUV be-ti-SOT bi-gla ME-zeg a-VIR.",
+   ru:"Погода в аэропорту Бен-Гурион: двадцать восемь градусов и солнечно. Задержек рейсов из-за погоды не ожидается."},
+  {cat:"sport",label:"🏃 Спорт",
+   he:"נבחרת ישראל חזרה מהתחרות הבינלאומית עם ארבעה מדלים. הם נחתו בנמל התעופה בן גוריון. אלפי מעריצים חיכו להם.",
+   tr:"niv-CHE-ret yis-ra-EL chaz-RA me-ha-tcha-RUT ha-bein-le-u-MIT im ar-BA me-da-LIM. hem nach-TU be-na-MAL ha-te-u-FA ben gu-RI-on. al-FEI ma-a-ri-TSIM chi-KU la-HEM.",
+   ru:"Сборная Израиля вернулась с международных соревнований с четырьмя медалями. Приземлились в аэропорту Бен-Гурион. Тысячи фанатов ждали их."},
+  {cat:"culture",label:"🌍 Культура",
+   he:"נמל התעופה בן גוריון נבחר לאחד הטובים בעולם. הוא קיבל פרס על שירות מצוין. מיליון נוסעים עוברים שם מדי חודש.",
+   tr:"na-MAL ha-te-u-FA ben gu-RI-on niv-CHAR le-a-CHAD ha-to-VIM ba-o-LAM. hu ki-BEL PE-ras al shi-RUT me-tsu-YAN. mil-YON nos-IM o-ve-RIM sham mi-dei CHO-desh.",
+   ru:"Аэропорт Бен-Гурион признан одним из лучших в мире. Получил приз за отличный сервис. Миллион пассажиров в месяц."},
+  {cat:"science",label:"🛫 Наука",
+   he:"חברת תעופה ישראלית בוחנת מטוס חדש לטיסות ארוכות. הוא יכול לטוס ארבע עשרה שעות. זה יאפשר טיסות ישירות לאסיה.",
+   tr:"chev-RAT te-u-FA yis-re-e-LIT bo-CHE-net ma-TOS cha-DASH le-ti-SOT a-ru-KOT. hu ya-CHOL la-US ar-BA es-RE sha-OT. ze ye-a-SHER ti-SOT ye-sha-ROT le-a-SYA.",
+   ru:"Израильская авиакомпания тестирует новый самолёт для дальних рейсов. Летит четырнадцать часов. Откроет прямые рейсы в Азию."},
+  {cat:"politics",label:"🛂 Политика",
+   he:"שר הפנים הכריז על תוכנית חדשה לייעול ביקורת הדרכון. זמן ההמתנה ירד לחמש דקות. זה ישפר את חוויית הנוסעים.",
+   tr:"sar ha-pe-NIM hich-RIZ al toch-NIT cha-da-SHA le-yi-UL bi-ko-RET ha-dar-KON. zman ha-ham-ta-NA ye-RED le-cha-MESH da-KOT. ze ye-sha-PER et chviyat ha-nos-IM.",
+   ru:"Министр внутренних дел объявил план оптимизации паспортного контроля. Время ожидания снизится до пяти минут. Улучшит опыт пассажиров."},
+],
+[// н8 д2 — Паспортный контроль
+  {cat:"weather",label:"🌤️ Погода",
+   he:"יום נעים לטיסה. אין ערפל בנמל התעופה. הטיסות יוצאות בזמן.",
+   tr:"yom na-IM li-ti-SA. ein a-ra-FEL be-na-MAL ha-te-u-FA. ha-ti-SOT yo-tse-OT bi-ZMAN.",
+   ru:"Приятный день для полёта. В аэропорту нет тумана. Рейсы вылетают по расписанию."},
+  {cat:"sport",label:"🛃 Спорт",
+   he:"ספורטאים זרים הגיעו לישראל לתחרות. הם עברו ביקורת גבול מהירה. הם שמחים לבקר בישראל.",
+   tr:"spor-ta-IM za-RIM hi-GI-u le-yis-ra-EL le-tcha-RUT. hem av-RU bi-ko-RET gvu-VUL me-hi-RA. hem sme-CHIM le-va-KER be-yis-ra-EL.",
+   ru:"Иностранные спортсмены прибыли в Израиль на соревнования. Быстро прошли пограничный контроль. Рады посетить Израиль."},
+  {cat:"culture",label:"🌍 Культура",
+   he:"ישראל קיבלה תיירים ממאה מדינות השנה. זה שיא חדש לתיירות ישראלית. המלונות מלאים.",
+   tr:"yis-ra-EL ki-be-LA ta-ya-RIM me-me-A me-di-NOT ha-sha-NA. ze shi-A cha-DASH le-ti-yu-RUT yis-re-e-LIT. ha-ma-lo-NOT me-le-IM.",
+   ru:"Израиль принял туристов из ста стран в этом году. Новый рекорд израильского туризма. Отели переполнены."},
+  {cat:"science",label:"🔐 Наука",
+   he:"ישראל פיתחה דרכון ביומטרי חדש. הוא בטוח יותר מהקודם. לא ניתן לזייף אותו.",
+   tr:"yis-ra-EL pi-te-CHA dar-KON bi-o-ME-tri cha-DASH. hu ba-TU-ach yo-TER me-ha-ko-DEM. lo ni-TAN le-za-YEF o-TO.",
+   ru:"Израиль разработал новый биометрический паспорт. Безопаснее предыдущего. Невозможно подделать."},
+  {cat:"politics",label:"✈️ Политика",
+   he:"ישראל פתחה הסכם ויזה חופשית עם עוד עשר מדינות. ישראלים יוכלו לנסוע ללא ויזה. זה ישפר את הקשרים הדיפלומטיים.",
+   tr:"yis-ra-EL pa-TA-cha hes-KEM vi-ZA chof-SHIT im OD E-ser me-di-NOT. yis-re-e-LIM yu-cha-LU lin-SO-a le-lo vi-ZA. ze ye-sha-PER et ha-ksha-RIM ha-dip-lo-ma-TI-yim.",
+   ru:"Израиль заключил безвизовые соглашения ещё с десятью странами. Израильтяне смогут ездить без визы. Улучшит дипломатические связи."},
+],
+[// н8 д3 — Тель-Авив лучшие места
+  {cat:"weather",label:"☀️ Погода",
+   he:"יום מושלם לסיור ביפו העתיקה. עשרים ושש מעלות. רוח קלה מהים. מאוד נעים.",
+   tr:"yom mu-sha-LAM le-si-UR be-ya-FO ha-a-ti-KA. es-RIM ve-SHESH ma-a-LOT. RU-ach ka-LA me-ha-YAM. me-OD na-IM.",
+   ru:"Идеальный день для прогулки по Старой Яффе. Двадцать шесть градусов. Лёгкий морской ветер. Очень приятно."},
+  {cat:"sport",label:"🏄 Спорт",
+   he:"חוף גורדון בתל אביב קיבל תואר חוף הספורט של ישראל. יש שם גלישה, כדורעף ובריכה. הכניסה חינם.",
+   tr:"CHOF gor-DON be-tel a-VIV ki-BEL to-AR CHOF ha-SPORT shel yis-ra-EL. yesh sham gli-SHA, ka-du-AF u-vrei-CHA. ha-kni-SA chi-NAM.",
+   ru:"Пляж Гордон в Тель-Авиве получил титул «спортивный пляж Израиля». Серфинг, волейбол и бассейн. Вход свободный."},
+  {cat:"culture",label:"🏛️ Культура",
+   he:"יפו העתיקה נבחרה לאחד המקומות היפים בעולם. הגלריות והמסעדות מפורסמות. מיליון תיירים מגיעים כל שנה.",
+   tr:"ya-FO ha-a-ti-KA niv-che-RA le-a-CHAD ha-me-ko-MOT ha-ya-FIM ba-o-LAM. ha-ga-le-ri-YOT ve-ha-mis-a-DOT me-fur-sa-MOT. mil-YON ta-ya-RIM ma-gi-IM kol sha-NA.",
+   ru:"Старая Яффа признана одним из красивейших мест мира. Знаменитые галереи и рестораны. Миллион туристов ежегодно."},
+  {cat:"science",label:"🌊 Наука",
+   he:"מדענים ישראלים חקרו את איכות המים בחוף תל אביב. המים נקיים ובטוחים לרחצה. ניטור יומי מובטח.",
+   tr:"mad-a-NIM yis-re-e-LIM chak-RU et i-CHUT ha-MA-yim be-CHOF tel a-VIV. ha-MA-yim ne-ki-IM u-vtu-CHIM li-rchi-TSA. ni-TUR yo-MI mu-e-VED.",
+   ru:"Учёные исследовали качество воды на пляже Тель-Авива. Вода чистая и безопасна для купания. Ежедневный мониторинг гарантирован."},
+  {cat:"politics",label:"🏙️ Политика",
+   he:"עיריית תל אביב השקיעה כסף לשיפור הנמל הישן. ייבנו מסעדות, חנויות ומוזיאונים חדשים. הנמל יהפוך למרכז תרבותי.",
+   tr:"i-ri-YAT tel a-VIV hash-ki-A KE-sef le-shi-PUR ha-na-MAL ha-ya-SHAN. yi-ba-NU mis-a-DOT, cha-nu-YOT u-mu-ze-o-NIM cha-da-SHIM. ha-na-MAL ye-ha-POCH le-mer-KAZ tar-bu-TI.",
+   ru:"Мэрия Тель-Авива вложила деньги в улучшение старого порта. Будут новые рестораны, магазины и музеи. Порт станет культурным центром."},
+],
+[// н8 д4 — Финальный диалог
+  {cat:"weather",label:"🌟 Погода",
+   he:"יום מושלם לסיים את הטיול. שמש ועשרים ושמונה מעלות. ישראל אומרת להתראות עם חיוך.",
+   tr:"yom mu-sha-LAM le-sa-YEM et ha-ti-YUL. SHE-mesh ve-es-RIM u-shmo-NE ma-a-LOT. yis-ra-EL o-ME-ret le-hit-ra-OT im chi-YUCH.",
+   ru:"Идеальный день завершить путешествие. Солнце и двадцать восемь градусов. Израиль прощается с улыбкой."},
+  {cat:"sport",label:"🏆 Спорт",
+   he:"ישראל סיימה את התחרות הבינלאומית במקום ראשון. שישה מדלי זהב. ספורטאים ישראלים גאים מאוד.",
+   tr:"yis-ra-EL si-ye-MA et ha-tcha-RUT ha-bein-le-u-MIT be-ma-KOM ri-SHON. shi-SHA mda-LEI za-HAV. spor-ta-IM yis-re-e-LIM ge-IM me-OD.",
+   ru:"Израиль завершил международные соревнования на первом месте. Шесть золотых медалей. Израильские спортсмены очень гордятся."},
+  {cat:"culture",label:"🎶 Культура",
+   he:"ישראל ניצחה באירוויזיון! הזמרת הישראלית קיבלה את הניקוד הגבוה ביותר. ישראל תארח את האירוויזיון הבא.",
+   tr:"yis-ra-EL nits-CHA be-ei-ro-vi-ZYON! ha-za-ME-ret ha-yis-re-e-LIT ki-be-LA et ha-ni-KUD ha-ga-VO-ah be-yo-TER. yis-ra-EL te-a-RE-ach et ha-ei-ro-vi-ZYON ha-BA.",
+   ru:"Израиль победил на Евровидении! Израильская певица получила наивысший балл. Израиль примет следующее Евровидение."},
+  {cat:"science",label:"🔬 Наука",
+   he:"ישראל קיבלה פרס נובל ברפואה השנה. המדען הישראלי גילה תרופה לסרטן. זה הישג גדול לישראל ולעולם.",
+   tr:"yis-ra-EL ki-be-LA PE-ras NO-bel be-re-fu-A ha-sha-NA. ha-mad-AN ha-yis-re-e-LI gi-LA tru-FA le-sar-TAN. ze hish-EG ga-DOL le-yis-ra-EL ve-la-o-LAM.",
+   ru:"Израиль получил Нобелевскую премию по медицине в этом году. Израильский учёный открыл лекарство от рака. Великое достижение для Израиля и мира."},
+  {cat:"politics",label:"✌️ Политика",
+   he:"ישראל חגגה שבעים ושש שנים להקמתה. הייתה מסיבה גדולה בירושלים. העם חגג ברחובות עד שעות הבוקר.",
+   tr:"yis-ra-EL cha-ga-GA shiv-IM ve-SHESH sha-NIM le-hak-ma-TA. hay-TA me-si-BA ge-do-LA bi-ru-sha-LA-yim. ha-AM cha-GAG bi-rcho-VOT ad sha-OT ha-BO-ker.",
+   ru:"Израиль отметил семьдесят шесть лет со дня основания. В Иерусалиме большой праздник. Народ праздновал на улицах до утра."},
+],
+[// н8 д5 — Сертификат
+  {cat:"weather",label:"🌈 Погода",
+   he:"יום מושלם לסיים את הקורס. שמש, עשרים ותשע מעלות. ישראל מחכה לך.",
+   tr:"yom mu-sha-LAM le-sa-YEM et ha-KUR-us. SHE-mesh, es-RIM ve-TE-sha ma-a-LOT. yis-ra-EL me-cha-KE le-CHA.",
+   ru:"Идеальный день завершить курс. Солнце, двадцать девять градусов. Израиль ждёт тебя."},
+  {cat:"sport",label:"🥇 Спорт",
+   he:"עם ישראל מאחל לכם חזק וברוך! ספורטאים ישראלים אומרים: כל יכול! היום הוא היום שלך.",
+   tr:"am yis-ra-EL me-a-CHEL la-CHEM cha-ZAK u-va-RUCH! spor-ta-IM yis-re-e-LIM o-me-RIM: kol ya-CHOL! ha-YOM hu ha-YOM she-le-CHA.",
+   ru:"Народ Израиля желает вам сил и благословения! Израильские спортсмены говорят: всё возможно! Сегодня твой день."},
+  {cat:"culture",label:"🎓 Культура",
+   he:"מזל טוב! סיימת את הקורס העברית. אתה מדבר עברית! ישראל מחכה לביקורך.",
+   tr:"ma-ZAL tov! si-YEM-ta et kurs ha-iv-RIT. a-TA me-da-BER iv-RIT! yis-ra-EL me-cha-KE le-vi-KU-rach.",
+   ru:"Мазаль тов! Ты закончил курс иврита. Ты говоришь на иврите! Израиль ждёт твоего визита."},
+  {cat:"science",label:"🧠 Наука",
+   he:"מחקר חדש מוכיח שלמידת שפה שניה משפרת את המוח. עברית היא שפה מיוחדת ועתיקה. הלומדים אותה מרוויחים מאוד.",
+   tr:"mech-KAR cha-DASH mo-chi-ACH she-lmi-DAT sha-FA shni-YA me-she-PE-ret et ha-MO-ach. iv-RIT hi sha-FA mi-yu-CHE-det ve-a-ti-KA. ha-lom-DIM o-TAH mar-vi-CHIM me-OD.",
+   ru:"Новое исследование доказывает: изучение второго языка улучшает мозг. Иврит — особый и древний язык. Изучающие его получают большую пользу."},
+  {cat:"politics",label:"🌟 Политика",
+   he:"ישראל פתוחה לכולם. כל תייר מקבל קבלת פנים חמה. ברוכים הבאים לישראל!",
+   tr:"yis-ra-EL ptu-CHA le-ku-LAM. kol ta-YAR me-ka-BEL kab-a-LAT pa-NIM cha-MA. bru-CHIM ha-ba-IM le-yis-ra-EL!",
+   ru:"Израиль открыт для всех. Каждый турист получает тёплый приём. Добро пожаловать в Израиль!"},
+],
+],// конец недели 8
+];
+// ─────────── РАЗГОВОРНИК ───────────
+var PHRASEBOOK = [
+  {cat:"🤝 Приветствия", items:[
+    {he:"שָׁלוֹם",tr:"sha-LOM",ru:"Привет / Здравствуйте"},
+    {he:"בֹּקֶר טוֹב",tr:"BO-ker tov",ru:"Доброе утро"},
+    {he:"עֶרֶב טוֹב",tr:"E-rev tov",ru:"Добрый вечер"},
+    {he:"לַיְלָה טוֹב",tr:"LAY-la tov",ru:"Спокойной ночи"},
+    {he:"מַה נִּשְׁמַע?",tr:"ma nish-MA?",ru:"Что слышно? (как дела)"},
+    {he:"יוֹפִי!",tr:"yo-FI!",ru:"Отлично! Красота!"},
+  ]},
+  {cat:"🍽️ Еда и напитки", items:[
+    {he:"מַיִם",tr:"MA-yim",ru:"Вода"},
+    {he:"קָפֶה שָׁחוֹר",tr:"KA-fe sha-CHOR",ru:"Чёрный кофе"},
+    {he:"מִיץ תַּפּוּזִים",tr:"mits ta-pu-ZIM",ru:"Апельсиновый сок"},
+    {he:"בִּירָה",tr:"bi-RA",ru:"Пиво"},
+    {he:"חוּמוּס",tr:"CHU-mus",ru:"Хумус"},
+    {he:"גְּלִידָה",tr:"gli-DA",ru:"Мороженое"},
+  ]},
+  {cat:"⏰ Время и дни", items:[
+    {he:"הַיּוֹם",tr:"ha-YOM",ru:"Сегодня"},
+    {he:"מָחָר",tr:"ma-CHAR",ru:"Завтра"},
+    {he:"אֶתְמוֹל",tr:"et-MOL",ru:"Вчера"},
+    {he:"עַכְשָׁיו",tr:"ach-SHAV",ru:"Сейчас"},
+    {he:"שַׁבָּת",tr:"sha-BAT",ru:"Суббота"},
+    {he:"יוֹם שֵׁנִי",tr:"yom she-NI",ru:"Понедельник"},
+  ]},
+  {cat:"🚌 Транспорт", items:[
+    {he:"אוֹטוֹבּוּס",tr:"o-to-BUS",ru:"Автобус"},
+    {he:"רַכֶּבֶת",tr:"ra-KE-vet",ru:"Поезд"},
+    {he:"מוֹנִית",tr:"mo-NIT",ru:"Такси"},
+    {he:"נָמָל תְּעוּפָה",tr:"na-MAL te-u-FA",ru:"Аэропорт"},
+    {he:"תַּחֲנָה",tr:"ta-cha-NA",ru:"Остановка / Станция"},
+    {he:"כַּרְטִיס",tr:"kar-TIS",ru:"Билет"},
+    {he:"פְּקָק",tr:"pe-KAK",ru:"Пробка"},
+  ]},
+  {cat:"🏠 Жильё", items:[
+    {he:"מָלוֹן",tr:"ma-LON",ru:"Отель"},
+    {he:"דִּירָה",tr:"di-RA",ru:"Квартира"},
+    {he:"חֶדֶר",tr:"CHE-der",ru:"Комната"},
+    {he:"מַפְתֵּחַ",tr:"maf-TE-ach",ru:"Ключ"},
+    {he:"מַעֲלִית",tr:"ma-a-LIT",ru:"Лифт"},
+    {he:"קוֹמָה",tr:"ko-MA",ru:"Этаж"},
+  ]},
+  {cat:"💊 Здоровье", items:[
+    {he:"רוֹפֵא",tr:"ro-FE",ru:"Врач"},
+    {he:"בֵּית חוֹלִים",tr:"beit cho-LIM",ru:"Больница"},
+    {he:"תְּרוּפָה",tr:"tru-FA",ru:"Лекарство"},
+    {he:"כְּאֵב",tr:"ke-EV",ru:"Боль"},
+    {he:"אַלֶּרְגְיָה",tr:"a-ler-GYA",ru:"Аллергия"},
+  ]},
+  {cat:"💬 Полезные слова", items:[
+    {he:"גָּדוֹל / קָטָן",tr:"ga-DOL / ka-TAN",ru:"Большой / Маленький"},
+    {he:"יָקָר / זוֹל",tr:"ya-KAR / zol",ru:"Дорого / Дёшево"},
+    {he:"חַם / קַר",tr:"CHAM / kar",ru:"Жарко / Холодно"},
+    {he:"מַהֵר / לְאַט",tr:"ma-HER / le-AT",ru:"Быстро / Медленно"},
+    {he:"בְּוַדַּאי",tr:"be-va-DAI",ru:"Конечно"},
+    {he:"אוּלַי",tr:"u-LAI",ru:"Может быть"},
+  ]},
+];
+
+// ═══════════════════════════════════════════
+// EVENT DELEGATION — один обработчик на весь #mainContent
+// Решает проблему кнопок Стоп/Сброс/Назад в динамическом HTML
+// (скрипт в конце body — DOM уже готов, DOMContentLoaded не нужен)
+// ═══════════════════════════════════════════
+function attachMainListener() {
+  var mc = document.getElementById('mainContent');
+  if (!mc) return;
+  mc.addEventListener('click', function(e) {
+    var btn = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!btn) return;
+    var action = btn.getAttribute('data-action');
+    var arg    = btn.getAttribute('data-arg') || '';
+    if      (action === 'stop')         { stopAll(); }
+    else if (action === 'reset')        { resetAll(); }
+    else if (action === 'back')         { goBack(); }
+    else if (action === 'done')         { markDone(); }
+    else if (action === 'listen-all')   { listenAll(); }
+    else if (action === 'news-all')     { listenAllNews(); }
+    else if (action === 'news-cat')     { setNewsCat(arg); }
+    else if (action === 'speak-phrase') { speakPhrase(parseInt(arg, 10)); }
+    else if (action === 'speak-news')   { speakNews(parseInt(arg, 10)); }
+    else if (action === 'speak-word')   { var p = arg.split(','); speakWord(parseInt(p[0],10), parseInt(p[1],10)); }
+    else if (action === 'goto')         { var g = arg.split(','); goTo(parseInt(g[0],10), parseInt(g[1],10)); }
+  });
+}
+
+// ═══════════════════════════════════════════
+// TTS
+// ═══════════════════════════════════════════
+var ttsActive = false;
+
+function fixHebrewTTS(text) {
+  // תּוֹדָה — TTS иногда читает конечную ה как "в/h", заменяем на форму без огласовок
+  // Убираем все диакритические знаки (никуд) — синтезатор иврита работает надёжнее без них
+  // Диапазон никуда в Unicode: U+05B0–U+05C7
+  return text.replace(/[\u05B0-\u05C7]/g, '');
+}
+
+function ttsSpeak(text, onEnd) {
+  if (!window.speechSynthesis) { alert("Используйте Chrome или Edge для озвучки."); return; }
+  window.speechSynthesis.cancel();
+  var clean = fixHebrewTTS(text);
+  var u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'he-IL'; u.rate = 0.82; u.pitch = 1;
+  var voices = window.speechSynthesis.getVoices();
+  for (var i = 0; i < voices.length; i++) {
+    if (voices[i].lang && voices[i].lang.indexOf('he') === 0) { u.voice = voices[i]; break; }
+  }
+  u.onend = function() { if (onEnd) onEnd(); };
+  u.onerror = function() { if (onEnd) onEnd(); };
+  window.speechSynthesis.speak(u);
+}
+
+function stopAll() {
+  ttsActive = false;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  document.querySelectorAll('.btn-speak.speaking,.btn-news-speak.speaking').forEach(function(b){ b.classList.remove('speaking'); });
+  document.querySelectorAll('.phrase-item.playing,.news-card.playing').forEach(function(p){ p.classList.remove('playing'); });
+  var st = document.getElementById('playbackStatus');
+  if (st) st.classList.remove('visible');
+  var lb = document.getElementById('listenAllBtn');
+  if (lb) lb.classList.remove('playing');
+  var nb = document.getElementById('newsAllBtn');
+  if (nb) nb.classList.remove('playing');
+}
+
+// Произнести одну фразу урока по индексу
+function speakPhrase(idx) {
+  var d = WEEKS[ST.w].days[ST.d];
+  if (!d.phrases[idx]) return;
+  stopAll();
+  var btn = document.getElementById('spk' + idx);
+  var item = document.getElementById('ph' + idx);
+  if (btn) btn.classList.add('speaking');
+  if (item) item.classList.add('playing');
+  ttsSpeak(d.phrases[idx].he, function() {
+    if (btn) btn.classList.remove('speaking');
+    if (item) item.classList.remove('playing');
+  });
+}
+
+// Прослушать все фразы урока
+function listenAll() {
+  if (ttsActive) { stopAll(); return; }
+  var d = WEEKS[ST.w].days[ST.d];
+  ttsActive = true;
+  var lb = document.getElementById('listenAllBtn');
+  if (lb) lb.classList.add('playing');
+  var st = document.getElementById('playbackStatus');
+  if (st) st.classList.add('visible');
+  var idx = 0;
+  function next() {
+    if (!ttsActive || idx >= d.phrases.length) { stopAll(); return; }
+    var p = d.phrases[idx];
+    document.querySelectorAll('.phrase-item').forEach(function(el, i) { el.classList.toggle('playing', i === idx); });
+    if (st) st.innerHTML = '<span class="playback-dot"></span> ' + p.tr + ' — ' + p.ru;
+    idx++;
+    ttsSpeak(p.he, function() { setTimeout(next, 350); });
+  }
+  next();
+}
+
+// Произнести одну новость по индексу
+function speakNews(idx) {
+  var wi = ST.w, di = ST.d;
+  var allNews = getFilteredNews(wi, di);
+  if (!allNews[idx]) return;
+  stopAll();
+  var btn = document.getElementById('nspk' + idx);
+  var card = document.getElementById('nc' + idx);
+  if (btn) btn.classList.add('speaking');
+  if (card) card.classList.add('playing');
+  ttsSpeak(allNews[idx].he, function() {
+    if (btn) btn.classList.remove('speaking');
+    if (card) card.classList.remove('playing');
+  });
+}
+
+// Прослушать все новости
+function listenAllNews() {
+  if (ttsActive) { stopAll(); return; }
+  var wi = ST.w, di = ST.d;
+  var allNews = getFilteredNews(wi, di);
+  ttsActive = true;
+  var nb = document.getElementById('newsAllBtn');
+  if (nb) nb.classList.add('playing');
+  var idx = 0;
+  function next() {
+    if (!ttsActive || idx >= allNews.length) { stopAll(); return; }
+    document.querySelectorAll('.news-card').forEach(function(el, i) { el.classList.toggle('playing', i === idx); });
+    idx++;
+    ttsSpeak(allNews[idx-1].he, function() { setTimeout(next, 600); });
+  }
+  next();
+}
+
+// Произнести слово из разговорника
+function speakWord(catIdx, itemIdx) {
+  var item = PHRASEBOOK[catIdx].items[itemIdx];
+  if (!item) return;
+  stopAll();
+  var chipId = 'wc' + catIdx + '_' + itemIdx;
+  var chip = document.getElementById(chipId);
+  if (chip) chip.classList.add('speaking');
+  ttsSpeak(item.he, function() { if (chip) chip.classList.remove('speaking'); });
+}
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+var ST = { w: 0, d: 0, done: [], nf: 'all' };
+
+function loadST() {
+  try {
+    var s = localStorage.getItem('hpro3');
+    if (s) { var p = JSON.parse(s); if (p.w !== undefined) ST = p; }
+  } catch(e) {}
+  if (ST.w >= WEEKS.length) ST.w = 0;
+  if (ST.d >= WEEKS[ST.w].days.length) ST.d = 0;
+  if (!ST.nf) ST.nf = 'all';
+  if (!ST.done) ST.done = [];
+}
+function saveST() { localStorage.setItem('hpro3', JSON.stringify(ST)); }
+function isDone(w,d) { return ST.done.indexOf(w+'-'+d) >= 0; }
+function markDone() {
+  var k = ST.w + '-' + ST.d;
+  if (!isDone(ST.w, ST.d)) ST.done.push(k);
+  var nw = ST.w, nd = ST.d + 1;
+  if (nd >= WEEKS[nw].days.length) { nd = 0; nw++; }
+  if (nw >= WEEKS.length) { saveST(); renderLesson(); setTimeout(function(){ alert('🎉 Мазаль тов! Вы прошли полный курс!\nחָזָק וּבָרוּךְ!\nВы готовы к поездке в Израиль! 🇮🇱'); }, 300); return; }
+  ST.w = nw; ST.d = nd; saveST(); renderLesson();
+}
+function goBack() {
+  if (ST.w === 0 && ST.d === 0) return;
+  var pw = ST.w, pd = ST.d - 1;
+  if (pd < 0) { pw--; pd = WEEKS[pw].days.length - 1; }
+  ST.w = pw; ST.d = pd; saveST(); renderLesson();
+}
+function goTo(w, d) { ST.w = w; ST.d = d; saveST(); switchTab('lesson'); }
+function resetAll() {
+  if (confirm('Сбросить весь прогресс? Начнёте с Недели 1.')) {
+    ST = { w:0, d:0, done:[], nf:'all' }; saveST(); switchTab('lesson');
+  }
+}
+function getFilteredNews(wi, di) {
+  var all = (NEWS[wi] && NEWS[wi][di]) ? NEWS[wi][di] : [];
+  if (ST.nf === 'all') return all;
+  return all.filter(function(n){ return n.cat === ST.nf; });
+}
+
+// ═══════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════
+var CUR_TAB = 'lesson';
+function renderTabs() {
+  var tabs = [{id:'lesson',lbl:'📘 Урок'},{id:'news',lbl:'📰 Новости'},{id:'phrases',lbl:'📖 Разговорник'},{id:'overview',lbl:'📊 Прогресс'}];
+  var h = '';
+  tabs.forEach(function(t){ h += '<button class="tab-btn' + (CUR_TAB===t.id?' active':'') + '" onclick="switchTab(\'' + t.id + '\')">' + t.lbl + '</button>'; });
+  document.getElementById('tabNav').innerHTML = h;
+}
+function switchTab(tab) { CUR_TAB = tab; stopAll(); renderTabs(); dispatch(); }
+function dispatch() {
+  if (CUR_TAB==='lesson') renderLesson();
+  else if (CUR_TAB==='news') renderNews();
+  else if (CUR_TAB==='phrases') renderPhrases();
+  else renderOverview();
+}
+function updateHeader() {
+  document.getElementById('badgeWeek').textContent = 'Нед. ' + (ST.w+1) + '/8';
+  document.getElementById('badgeDay').textContent = 'День ' + (ST.d+1);
+  document.getElementById('daysLeft').textContent = 56;
+}
+
+// ═══════════════════════════════════════════
+// RENDER LESSON
+// ═══════════════════════════════════════════
+function renderLesson() {
+  updateHeader();
+  var w = WEEKS[ST.w], d = w.days[ST.d];
+  var total = 0; WEEKS.forEach(function(wk){ total += wk.days.length; });
+  var pct = Math.round(ST.done.length / total * 100);
+  var isFirst = ST.w===0 && ST.d===0;
+
+  var phHtml = '';
+  for (var i = 0; i < d.phrases.length; i++) {
+    var p = d.phrases[i];
+    phHtml += '<div class="phrase-item" id="ph' + i + '">'
+      + '<div class="phrase-texts">'
+      + '<div class="he" dir="rtl">' + p.he + '</div>'
+      + '<div class="translit">' + p.tr + '</div>'
+      + '<div class="meaning">' + p.ru + '</div>'
+      + '</div>'
+      + '<button class="btn-speak" id="spk' + i + '" data-action="speak-phrase" data-arg="' + i + '" title="Произнести">🔊</button>'
+      + '</div>';
+  }
+
+  var html = '<div class="progress-row">'
+    + '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>'
+    + '<span class="progress-label">' + ST.done.length + '/' + total + '</span>'
+    + '</div>'
+    + '<div class="nav-row">'
+    + '<button class="btn-back" data-action="back"' + (isFirst?' disabled':'') + '>◀ Назад</button>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+    + (d.combined ? '<span class="combined-badge">🎯 Комбо</span>' : '')
+    + '<button class="btn-listen-all" id="listenAllBtn" data-action="listen-all">▶ Прослушать урок</button>'
+    + '</div></div>'
+    + '<div class="lesson-title">' + d.title + '</div>'
+    + '<div class="lesson-meta">Неделя ' + (ST.w+1) + ': ' + w.title + '</div>'
+    + '<div class="tip-block">💡 ' + d.tip + '</div>'
+    + '<div id="playbackStatus" class="playback-status"></div>'
+    + '<div class="phrase-list">' + phHtml + '</div>'
+    + (d.roleplay ? '<div class="roleplay-block"><div class="roleplay-title">🎭 Ролевая игра</div><div class="roleplay-text">' + d.roleplay + '</div></div>' : '')
+    + '<div class="btn-row">'
+    + '<button class="btn btn-primary" data-action="done">✅ Выучил(а) — дальше</button>'
+    + '<button class="btn btn-secondary" data-action="stop">⏹ Стоп</button>'
+    + '<button class="btn btn-danger" data-action="reset">♻️ Сброс</button>'
+    + '</div>';
+
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// RENDER NEWS
+// ═══════════════════════════════════════════
+function renderNews() {
+  updateHeader();
+  var wi = ST.w, di = ST.d;
+  var filtered = getFilteredNews(wi, di);
+  var catMap = {all:'🗞️ Все', weather:'☀️ Погода', sport:'⚽ Спорт', culture:'🎭 Культура', science:'🔬 Наука', politics:'🏛️ Политика'};
+  var catBtns = '';
+  Object.keys(catMap).forEach(function(k){
+    catBtns += '<button class="news-cat-btn' + (ST.nf===k?' active':'') + '" data-action="news-cat" data-arg="' + k + '">' + catMap[k] + '</button>';
+  });
+
+  var cardsHtml = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var n = filtered[i];
+    cardsHtml += '<div class="news-card" id="nc' + i + '">'
+      + '<span class="news-cat-label cat-' + n.cat + '">' + n.label + '</span>'
+      + '<div class="news-he" dir="rtl">' + n.he + '</div>'
+      + '<div class="news-translit">' + n.tr + '</div>'
+      + '<div class="news-ru"><div class="news-ru-label">🇷🇺 Перевод</div>' + n.ru + '</div>'
+      + '<div class="news-footer"><span class="news-date">Неделя ' + (wi+1) + '</span>'
+      + '<button class="btn-news-speak" id="nspk' + i + '" data-action="speak-news" data-arg="' + i + '">🔊 Прослушать</button>'
+      + '</div></div>';
+  }
+  if (!cardsHtml) cardsHtml = '<div style="color:var(--text3);padding:20px;text-align:center">Нет новостей в этой категории</div>';
+
+  document.getElementById('mainContent').innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">'
+    + '<div style="font-family:\'Playfair Display\',serif;font-size:1.05rem;font-weight:700">📰 <span style="color:var(--accent4)">Новости на иврите</span> — Неделя ' + (wi+1) + '</div>'
+    + '<button class="btn-news-all" id="newsAllBtn" data-action="news-all">▶ Слушать все</button>'
+    + '</div>'
+    + '<div style="font-size:.77rem;color:var(--text3);margin-bottom:12px;line-height:1.6">Читайте иврит и перевод. Нажмите 🔊 для произношения. Заглавные слоги — ударные.</div>'
+    + '<div class="news-cats">' + catBtns + '</div>'
+    + cardsHtml;
+}
+
+function setNewsCat(cat) { ST.nf = cat; saveST(); renderNews(); }
+
+// ═══════════════════════════════════════════
+// RENDER PHRASEBOOK
+// ═══════════════════════════════════════════
+function renderPhrases() {
+  updateHeader();
+  var html = '<div style="font-size:.79rem;color:var(--text3);margin-bottom:14px">Нажмите на любое слово, чтобы услышать произношение.</div>';
+  for (var c = 0; c < PHRASEBOOK.length; c++) {
+    var cat = PHRASEBOOK[c];
+    html += '<div class="sdiv"><div class="sdiv-line"></div><div class="sdiv-label">' + cat.cat + '</div><div class="sdiv-line"></div></div><div class="word-bank">';
+    for (var i = 0; i < cat.items.length; i++) {
+      var item = cat.items[i];
+      var cid = 'wc' + c + '_' + i;
+      html += '<div class="word-chip" id="' + cid + '" data-action="speak-word" data-arg="' + c + ',' + i + '">'
+        + '<span class="whe" dir="rtl">' + item.he + '</span>'
+        + '<span class="wtr">' + item.tr + '</span>'
+        + '<span class="wru">' + item.ru + '</span>'
+        + '<span style="font-size:.7rem;color:var(--accent2)">🔊</span>'
+        + '</div>';
+    }
+    html += '</div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// RENDER OVERVIEW
+// ═══════════════════════════════════════════
+function renderOverview() {
+  updateHeader();
+  var total = 0; WEEKS.forEach(function(wk){ total += wk.days.length; });
+  var pct = Math.round(ST.done.length / total * 100);
+  var html = '<div class="progress-row" style="margin-bottom:20px">'
+    + '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>'
+    + '<span class="progress-label">' + pct + '% — ' + ST.done.length + '/' + total + ' уроков</span>'
+    + '</div>';
+  for (var wi = 0; wi < WEEKS.length; wi++) {
+    var wk = WEEKS[wi];
+    var done = 0; wk.days.forEach(function(_, di){ if (isDone(wi, di)) done++; });
+    html += '<div class="week-row"><div class="week-row-title">Неделя ' + (wi+1) + ': ' + wk.title + ' <span style="color:var(--text3)">(' + done + '/' + wk.days.length + ')</span></div><div class="day-pills">';
+    for (var di = 0; di < wk.days.length; di++) {
+      var dn = isDone(wi, di), ac = ST.w===wi && ST.d===di;
+      html += '<div class="day-pill ' + (dn?'done':'') + ' ' + (ac?'active':'') + '" data-action="goto" data-arg="' + wi + ',' + di + '">' + (dn?'✓ ':'') + wk.days[di].title + '</div>';
+    }
+    html += '</div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = function() { window.speechSynthesis.getVoices(); };
+}
+loadST();
+renderTabs();
+renderLesson();
+attachMainListener();
+</script>
+</body>
+</html>
